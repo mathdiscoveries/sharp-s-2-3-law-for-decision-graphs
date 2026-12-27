@@ -1,0 +1,243 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "star_from_kappa",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gamma_from_kappa",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "construction",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "kappa_digits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "star_digits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "spread_ratio",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "energy_identities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph_identities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "step_gain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "final_value",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "final_value_uniform",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "round_50",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "round_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graphs_below_limit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "figure_bins",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph_mass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph_variance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph_bound",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "count_worth": {
+      "auxiliary": false,
+      "key": "count_worth",
+      "note": "Signs that a counting graph of this size counts",
+      "ratio": null,
+      "raw": "3{,}189",
+      "tex": "3{,}189",
+      "word": null
+    },
+    "figure_bins": {
+      "auxiliary": true,
+      "key": "figure_bins",
+      "note": "Probability of the sinks in each bin of the histogram",
+      "ratio": null,
+      "raw": "0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.012312 0.027743 0.028315 0.028442 0.028420 0.028362 0.028311 0.028281 0.028273 0.028279 0.028300 0.030506 0.028363 0.028407 0.030620 0.028393 0.030463 0.028209 0.028209 0.030463 0.028393 0.030620 0.028407 0.028363 0.030506 0.028300 0.028279 0.028273 0.028281 0.028311 0.028362 0.028420 0.028442 0.028315 0.027743 0.012312 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000",
+      "tex": "0.000000 0.000000 0.000000 0.000000 0.000000 0.000000 0.012312 0.027743 0.028315 0.028442 0.028420 0.028362 0.028311 0.028281 0.028273 0.028279 0.028300 0.030506 0.028363 0.028407 0.030620 0.028393 0.030463 0.028209 0.028209 0.030463 0.028393 0.030620 0.028407 0.028363 0.030506 0.028300 0.028279 0.028273 0.028281 0.028311 0.028362 0.028420 0.028442 0.028315 0.027743 0.012312 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000",
+      "word": null
+    },
+    "figure_nodes_1": {
+      "auxiliary": true,
+      "key": "figure_nodes_1",
+      "note": "Nodes of explicit graph 1 of the figure",
+      "ratio": null,
+      "raw": "950",
+      "tex": "950",
+      "word": "nine hundred fifty"
+    },
+    "figure_nodes_2": {
+      "auxiliary": true,
+      "key": "figure_nodes_2",
+      "note": "Nodes of explicit graph 2 of the figure",
+      "ratio": null,
+      "raw": "4895",
+      "tex": "4895",
+      "word": "four thousand eight hundred ninety-five"
+    },
+    "figure_nodes_3": {
+      "auxiliary": true,
+      "key": "figure_nodes_3",
+      "note": "Nodes of explicit graph 3 of the figure",
+      "ratio": null,
+      "raw": "131494",
+      "tex": "131{,}494",
+      "word": "one hundred thirty-one thousand four hundred ninety-four"
+    },
+    "figure_nodes_4": {
+      "auxiliary": true,
+      "key": "figure_nodes_4",
+      "note": "Nodes of explicit graph 4 of the figure",
+      "ratio": null,
+      "raw": "5088853",
+      "tex": "5{,}088{,}853",
+      "word": null
+    },
+    "figure_worth_1": {
+      "auxiliary": true,
+      "key": "figure_worth_1",
+      "note": "Explained variance of explicit graph 1",
+      "ratio": null,
+      "raw": "33.023",
+      "tex": "33.023",
+      "word": null
+    },
+    "figure_worth_2": {
+      "auxiliary": true,
+      "key": "figure_worth_2",
+      "note": "Explained variance of explicit graph 2",
+      "ratio": null,
+      "raw": "186.583",
+      "tex": "186.583",
+      "word": null
+    },
+    "figure_worth_3": {
+      "auxiliary": true,
+      "key": "figure_worth_3",
+      "note": "Explained variance of explicit graph 3",
+      "ratio": null,
+      "raw": "2434.795",
+      "tex": "2434.795",
+      "word": null
+    },
+    "figure_worth_4": {
+      "auxiliary": true,
+      "key": "figure_worth_4",
+      "note": "Explained variance of explicit graph 4",
+      "ratio": null,
+      "raw": "29627.152",
+      "tex": "29627.152",
+      "word": null
+    },
+    "graph_nodes": {
+      "auxiliary": false,
+      "key": "graph_nodes",
+      "note": "Nodes of the largest explicit graph",
+      "ratio": null,
+      "raw": "5{,}088{,}853",
+      "tex": "5{,}088{,}853",
+      "word": null
+    },
+    "graph_ratio": {
+      "auxiliary": false,
+      "key": "graph_ratio",
+      "note": "Explained variance over S^(2/3)",
+      "ratio": null,
+      "raw": "1.001",
+      "tex": "1.001",
+      "word": null
+    },
+    "graph_worth": {
+      "auxiliary": false,
+      "key": "graph_worth",
+      "note": "Exact lower bound of its explained variance, rounded down",
+      "ratio": null,
+      "raw": "29{,}627",
+      "tex": "29{,}627",
+      "word": null
+    },
+    "spread_constant": {
+      "auxiliary": false,
+      "key": "spread_constant",
+      "note": "3^(-1/3), the constant of the bound for every S",
+      "ratio": null,
+      "raw": "0.693",
+      "tex": "0.693",
+      "word": null
+    },
+    "spread_ratio": {
+      "auxiliary": false,
+      "key": "spread_ratio",
+      "note": "3^(4/3)/4 rounded up to three decimals",
+      "ratio": null,
+      "raw": "1.082",
+      "tex": "1.082",
+      "word": null
+    },
+    "tree_worth": {
+      "auxiliary": false,
+      "key": "tree_worth",
+      "note": "log2(S+1), the bound for trees of this size",
+      "ratio": null,
+      "raw": "22.3",
+      "tex": "22.3",
+      "word": null
+    }
+  }
+}
