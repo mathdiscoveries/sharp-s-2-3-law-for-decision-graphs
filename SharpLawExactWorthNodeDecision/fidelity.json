@@ -1,0 +1,506 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "470dca27dc3e535c4de888982aa5ff3854c753f0b977e4155fd2e1758166e97c",
+  "scope": {
+    "axiom_reports": 394,
+    "specification_definitions": 17,
+    "compared_theorems": 12,
+    "supporting": 365,
+    "note": "Verify.lean names 12 compared theorems, 17 specification declarations and 365 supporting declarations (316 theorems and 49 further definitions or types). These counts describe the explicit #print axioms queries. The comparator separately checks 30 definition entries including generated declarations. For example, the structure constructor and projections have no separate axiom reports."
+  },
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "A decision graph is a decision tree whose branches may merge. How much of the variance of a sum of n independent fair coin flips can one with S test nodes explain? We find the exact asymptotic answer: with n >= S, the best graph is worth c*S^(2/3) coins, where c = (256/243)^(1/3) ≈ 1.0175. For coins of any fixed bias p, 0 < p < 1, the same law holds with an explicit constant. Take graphs with S p(1-p) → ∞ that explain (kappa + o(1)) g (S/s)^{2/3}, in the notation below. Their predictions, divided by their standard deviations, converge in law to the uniform distribution on [-sqrt(3), sqrt(3)], and not to a bell-shaped one.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "lean_statement_sha256": "368d8950677477da5df5e21b6e45fb39bb6c66c8e20ded360b53833e3642d218",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The six conjuncts give the constants, fair and fixed-bias limits, both quantitative bounds and the standardized uniform limit. The last limit excludes a Gaussian by a bounded continuous test supported outside the interval."
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "(a) *Upper bound, uniform in p.* For every delta > 0 there is M = M(delta) such that for all n >= 1, p in (0,1), w > 0 and all integers S >= 1 with S p(1-p) >= M, OPT_{n,p,w}(S) <= (1 + delta) * kappa * g * (S/s)^{2/3}.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.upper_bound",
+      "lean_statement_sha256": "98842bc823b2f57b0aef2229546a2b2eed52b70ced46745525f0335608f070fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The real cutoff follows δ alone and precedes n, S, p and w. Both inequalities on the budget are inclusive. The statement also covers n = 0.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.upper_bound_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "(b) *Lower bound.* For every p in (0,1) and delta > 0 there is S_0 = S_0(p, delta) such that for all S >= S_0, n >= S and w > 0, OPT_{n,p,w}(S) >= (1 - delta) * kappa * g * (S/s)^{2/3}.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.lower_bound",
+      "lean_statement_sha256": "7fa61a766656ca51e1036e92a5be1f721033ccd4234f72603e6d47601f182ef8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The natural cutoff may depend on p and δ and is uniform in S, n ≥ S and the positive common weight.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.lower_bound_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "Consequently, for each fixed p, with n >= S, OPT_{n,p,w}(S) / (g (S/s)^{2/3}) tends to kappa as S -> infinity.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.exchange_rate_limit",
+      "lean_statement_sha256": "6db3c6db18803843c55306aef337684b71def360160b90d95e38e1647dbb5055",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The limit at infinity holds at fixed p for every dimension function n(S) ≥ S and every positive weight function w(S).",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.exchange_rate_limit_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "In the fair-sign case with unit weights the limit reads OPT(S) / S^{2/3} -> c* = 2^{2/3} kappa = (256/243)^{1/3} = 1.017523... .",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.fair_sign_limit",
+      "lean_statement_sha256": "a04cadb1d403b3973137789af8814282b02719ffc56696d9e99ea6ff8deb3072",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Unit signs are centered fair bits with multiplier 2. The limiting constant, its identity with 2^(2/3) κ and the strict decimal bracket are explicit.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.fair_sign_limit_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "Let (n_k, p_k, w_k, S_k, G_k) be any sequence in which G_k is a decision graph with at most S_k internal nodes for the parameters (n_k, p_k, w_k), S_k p_k(1-p_k) -> infinity, and EV(G_k) / (g_k (S_k/s_k)^{2/3}) -> kappa. Then the standardized prediction E[f | sink] / sqrt(EV(G_k)) converges in law to the uniform distribution on [-sqrt 3, sqrt 3].",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "lean_statement_sha256": "9b221ccfe09ff1e90a7978662f1b11d77b2332207f95322d0b2002a17a9ebae1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The first conjunct tests all bounded continuous functions with both sequence limits and no n versus S constraint. The second supplies examples for each fixed interior bias."
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "For p <= 1/2, n >= S >= 1, g * (1 - (1-p)^S)/p <= OPT_{n,p,w}(S) <= g * S.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+      "lean_statement_sha256": "60383557b55db887cdf28e780a178337165d314d702de040fd5d671d83c62982",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The two inequalities share the factor w²p(1−p), include p = 1/2 and require 1 ≤ S ≤ n. The geometric factor is divided by p.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.rare_ones_bounds_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "Hence OPT_{n,p,w}(S)/(gS) -> 1 whenever S p -> 0.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.rare_ones_limit",
+      "lean_statement_sha256": "72ccd616f19e6d616e3f7bfc5d63e8665ad18b98d6cfa93469bfe082376c46b8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The pointwise bounds apply along arbitrary parameter sequences with Sp tending to zero. The normalization is gS and S need not diverge.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.rare_ones_limit_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "Let xi_1, ..., xi_n be independent uniform signs, w_1 >= ... >= w_n > 0, f = sum_i w_i xi_i, LIN(w,k) = w_1^2 + ... + w_{min(k,n)}^2, and let OPT(w,S) be the maximum explained variance over decision graphs with at most S internal nodes. For every delta > 0 there is S_1(delta) such that for all S >= S_1(delta), all n and all w, OPT(w,S) <= (1 + c* + delta) * LIN(w, ceil(S^{2/3})), 1 + c* = 2.017523... .",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.arbitrary_weights_bound",
+      "lean_statement_sha256": "2a8acb91827b3d01b8a735c893ba69aa36396b4f57360843e27218c346849261",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The cutoff precedes S, n and all positive antitone weight vectors. The natural ceiling follows real exponentiation. C5 gives the digits of 1 + c*.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.arbitrary_weights_bound_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "No constant smaller than c* can replace 1 + c* here, by Theorem 1(b) with equal weights.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.arbitrary_weights_constant",
+      "lean_statement_sha256": "64b31e046d21b6039c85023745a4c549d2cc87404014d304a449a6dcc0b5c128",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every C < c* the theorem negates the entire uniform bound with multiplier C + δ. Equal weights at n = S contradict that bound for δ = (c*−C)/2.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.arbitrary_weights_constant_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "An input follows a path from the root to a sink.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.path_ends_at_sink",
+      "lean_statement_sha256": "d1e5b48be8b6fe4a7694d698bf50e199cfb10625dece9f1ba3e1821e73bd316f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The final iterate is a tagged sink for every input. Each step follows the tested bit and a sink stays fixed, so earlier termination is included.",
+      "nonvacuous_witness": "SharpLawExactWorthNodeDecision.path_ends_at_sink_nonvacuous"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "OPT_{n,p,w}(S) denotes the maximum of EV(G) over decision graphs with at most S internal nodes.",
+      "lean_theorem": "SharpLawExactWorthNodeDecision.optimum_attained",
+      "lean_statement_sha256": "a5ca15c37d009d9c64cbb5d955b8e7abdc4bc123dcfa6cb67ff5182ddb210e6f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "IsGreatest gives both attainment and dominance for every real p, input function and budget. This covers the specified centered target."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SharpLawExactWorthNodeDecision.Edge",
+      "discipline": "stat-ml",
+      "canonical_reference": "Wegener, Branching Programs and Binary Decision Diagrams, SIAM, 2000, treatment of free binary decision diagrams. In this work, Setting, “Decision graphs”, the two outgoing edges of a test.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An edge exists when the source is an internal index and some Boolean outcome sends that index to the destination. Two outcomes may have the same destination."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.DecisionGraph",
+      "discipline": "stat-ml",
+      "canonical_reference": "Wegener, Branching Programs and Binary Decision Diagrams, SIAM, 2000, treatment of free binary decision diagrams. Defined by this work in Setting, “Decision graphs”, with unrestricted sinks and cost measured in internal nodes. See also the opening of the proof on unreachable nodes.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Internal vertices and sinks have separate finite index sets. Every vertex is reachable from the root, positive directed cycles are excluded, and internal vertices joined by a positive-length path test distinct features. The two successors are indexed by the Boolean outcome. Incomparable vertices may reuse a feature."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.DecisionGraph.step",
+      "discipline": "stat-ml",
+      "canonical_reference": "Wegener, Branching Programs and Binary Decision Diagrams, SIAM, 2000, treatment of free binary decision diagrams. In this work, Setting, “Decision graphs”, input traversal. The absorbing extension is defined by this work in the definition of step.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At an internal vertex the input bit at the assigned feature selects the successor. At a sink the step returns that same sink."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.DecisionGraph.final",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Setting, “Decision graphs”, on the endpoint of an input path, and in the definition of final.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Starting from the root, the input determines exactly as many iterations of step as there are internal vertices. Zero iterations return the root. The result has the vertex sum type."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.bitProb",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, Chapters 2, 3 and 7 on independence, Bernoulli variables and joint laws. In this work, Setting, “Features and target”, independent bits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each input the finite product takes factor p at a true bit and 1−p at a false bit. The product is 1 for the empty input. There is no range hypothesis on p."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.bitMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, Chapter 4 on discrete expectation. In this work, Setting, “Features and target” and the definition of expectation over the independent bits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums bitProb p x times h x over the full Boolean cube. Both p and the values of h are real and unrestricted."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.bitVar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, Chapter 4 on variance. In this work, Setting, “Decision graphs”, the variance in EV, and the definition of variance over the bits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Computes the weighted mean of (h x − bitMean p h)² over inputs x. The expression is defined for arbitrary real p."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.prediction",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, Chapter 9 on conditional expectation given a discrete variable. In this work, Setting, “Decision graphs”, prediction given the sink.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The numerator sums bitProb p y times f y over inputs with the same final vertex as x. The denominator sums their weights. No bound on p is imposed and division by a zero sum returns zero."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.explainedVar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, Chapter 9 on the variance of a conditional expectation in the conditional variance formula. In this work, Setting, “Decision graphs”, the definition of EV.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Applies bitVar at p to the function prediction p G f. The definition accepts any real p and any real input function f."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.optEV",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Setting, “Decision graphs”, the definition of OPT, and in Corollary 4 for weighted signs.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Takes the real supremum of values explainedVar p G f as G ranges over graphs on the given input dimension with at most S internal nodes. The parameters p and f are unrestricted."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.bitSum",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Setting, “Features and target”, the displayed formula for f.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Multiplies the sum of the real bit indicators minus p, one subtraction per coordinate, by a common real w. Neither real parameter carries a hypothesis."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.signSum",
+      "discipline": "stat-ml",
+      "canonical_reference": "O’Donnell, Analysis of Boolean Functions, Cambridge University Press, 2014, Chapter 1 on the Fourier expansion on the sign cube. In this work, Setting, “Features and target”, the sign encoding, and Corollary 4 for the weighted sum.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Sums w i times +1 for true or −1 for false over all coordinates. The formula puts no order or sign condition on the weights and specifies no input distribution."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.linearWorth",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Corollary 4, the formula for LIN(w,k).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Adds the squares of the weights whose zero-based indices are less than k. This selects the first min(k,n) entries in their given order, with no sorting or positivity requirement."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.kappa",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Setting, “The constant”, and Theorem 1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The real constant is 4 divided by 3 raised to the real exponent 5/3."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.cStar",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in the abstract and the fair-sign limit of Theorem 1.",
+      "restrictions": [],
+      "stated_in": [
+        "abstract",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Raises the real ratio 256/243 to the real exponent 1/3."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work in Setting, “Features and target”, for s and g, and Theorem 1 for the scale g(S/s)^(2/3).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Forms w²p(1−p) times the real power (S/√(p(1−p)))^(2/3) after casting S to a real number. There are no bounds on p or w. A nonpositive radicand gives square root zero, and division by zero gives zero."
+    },
+    {
+      "decl": "SharpLawExactWorthNodeDecision.uniformMean",
+      "discipline": "stat-ml",
+      "canonical_reference": "Blitzstein and Hwang, Introduction to Probability, CRC Press, Chapter 5 on the uniform law and expectation by integration. In this work, the abstract and Theorem 2 specify the interval, and the definition of the uniform mean gives the integral.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "abstract",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Multiplies the interval integral of φ from −√3 to √3 by 1/(2√3). The argument is any real function. The interval integral returns zero if the function is not interval integrable."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.arbitrary_weights_bound",
+      "kind": "division_operator",
+      "justification": "The fair bias 1/2 and exponent 2/3 are real quotients. The ceiling is taken after the real power of S."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.arbitrary_weights_constant",
+      "kind": "division_operator",
+      "justification": "The negated uniform statement uses the same real half and real two-thirds power before the natural ceiling. Neither fraction is rounded."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.bitProb",
+      "kind": "nat_truncating_sub",
+      "justification": "The factor 1−p is real because p is real. The finite product preserves its sign."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.bitSum",
+      "kind": "nat_truncating_sub",
+      "justification": "Each bit indicator is coerced into a real expression before subtraction of p. A false bit can contribute −p."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.bitVar",
+      "kind": "nat_truncating_sub",
+      "justification": "The value of h and its weighted mean are real. Their signed difference is squared without truncation."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.cStar",
+      "kind": "division_operator",
+      "justification": "The base 256/243 and exponent 1/3 are real ratios with fixed nonzero denominators. cStar_pow checks the cube."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "kind": "division_operator",
+      "justification": "Both the division of the cast budget by the square root and the exponent 2/3 are real. For 0 < p < 1 the divisor is positive. The totalized zero-divisor case lies outside that regime."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is zero on nonpositive inputs. Each probabilistic application assumes 0 < p < 1, which makes p(1−p) strictly positive."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "kind": "nat_truncating_sub",
+      "justification": "Both occurrences of 1−p use real subtraction. S is cast for division and is not decremented."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchange_rate_limit",
+      "kind": "division_operator",
+      "justification": "For every S ≥ 1 the assumptions on p and w(S) give a positive denominator by exchangeScale_pos. The value at zero does not change an atTop limit."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.fair_sign_limit",
+      "kind": "division_operator",
+      "justification": "The half, fractional powers and ratios use real division. For S ≥ 1 the real power S^(2/3) is positive, so a zero initial denominator cannot determine the limit."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.kappa",
+      "kind": "division_operator",
+      "justification": "The real exponent 5/3 has denominator 3 and the outer divisor is a positive power of 3. kappa_pow verifies the cube."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.lower_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The multiplier 1−δ is real and can be negative when δ exceeds one."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "kind": "division_operator",
+      "justification": "Divergence of Sp(1−p) ensures an eventually positive budget and scale. The positive limiting ratio forces eventually positive EV by eventually_explainedVar_pos. For the existence clause the scale is positive for every S ≥ 1."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "kind": "junk_value_api",
+      "justification": "explainedVar_nonneg excludes a negative radicand in the sequence. eventually_explainedVar_pos excludes zero on a tail, which suffices for the test-function limit."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "kind": "nat_truncating_sub",
+      "justification": "The sequence complements 1−p(k) in the divergence hypothesis are real and the budget is cast to the reals."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.optEV",
+      "kind": "junk_value_api",
+      "justification": "optimum_attained uses noTest for nonemptiness and factors the values through finitely many relations on the input cube. The real supremum is attained for every p, f and S."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.prediction",
+      "kind": "division_operator",
+      "justification": "For an interior bias the fiber contains x and every weight is positive, as proved in bitMean_prediction_mul. Outside that regime the quotient is total, including zero for zero denominator, which is sufficient for optimum_attained."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+      "kind": "division_operator",
+      "justification": "The half and the geometric quotient use real division. The hypothesis 0 < p rules out a zero divisor even at S = 1."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "The complements 1−p and the difference 1−(1−p)^S take values in the reals. S is a natural exponent."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.rare_ones_limit",
+      "kind": "division_operator",
+      "justification": "At every index w > 0, 0 < p ≤ 1/2 and S ≥ 1 make the real product w²p(1−p)S strictly positive. No uniform lower bound is needed."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.rare_ones_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "The denominator contains a real complement of p(k). The natural budget enters as a real factor."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "kind": "division_operator",
+      "justification": "All fractions are real. The fair and fixed-bias denominators are positive for S ≥ 1. Divergence of Sp(1−p) and convergence to positive κ give eventual positivity of the scale and EV in the final conjunct."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "kind": "junk_value_api",
+      "justification": "The last conjunct has EV ≥ 0 from explainedVar_nonneg and EV > 0 eventually from the ratio limit and kappa_pos. Finite initial zeros do not affect convergence."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "kind": "nat_truncating_sub",
+      "justification": "The bias complements and the lower-bound factor 1−δ are real differences. The natural size constraints are comparisons."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.uniformMean",
+      "kind": "division_operator",
+      "justification": "The normalization is the real reciprocal of the interval length 2√3, which is strictly positive."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.uniformMean",
+      "kind": "junk_value_api",
+      "justification": "The endpoints use √3 with positive radicand. Bounded continuous tests are interval integrable on this compact interval, so the zero default for nonintegrable functions cannot affect the asserted limit."
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.upper_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The threshold product uses the real difference 1−p. The natural S is converted to a real multiplier."
+    }
+  ]
+}

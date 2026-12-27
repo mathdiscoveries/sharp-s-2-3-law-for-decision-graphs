@@ -1,0 +1,468 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "size",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "sinks",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "root",
+              "type": "Fin size ⊕ Fin sinks"
+            },
+            {
+              "binder": "explicit",
+              "name": "feature",
+              "type": "Fin size → Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "next",
+              "type": "Fin size → Bool → Fin size ⊕ Fin sinks"
+            },
+            {
+              "binder": "explicit",
+              "name": "reach",
+              "type": "∀ (v : Fin size ⊕ Fin sinks), Relation.ReflTransGen (SharpLawExactWorthNodeDecision.Edge next) root v"
+            },
+            {
+              "binder": "explicit",
+              "name": "acyclic",
+              "type": "∀ (v : Fin size ⊕ Fin sinks), ¬Relation.TransGen (SharpLawExactWorthNodeDecision.Edge next) v v"
+            },
+            {
+              "binder": "explicit",
+              "name": "readOnce",
+              "type": "∀ (u v : Fin size), Relation.TransGen (SharpLawExactWorthNodeDecision.Edge next) (Sum.inl u) (Sum.inl v) → feature u ≠ feature v"
+            }
+          ],
+          "name": "SharpLawExactWorthNodeDecision.DecisionGraph.mk",
+          "type": "{n : ℕ} →\n  (size sinks : ℕ) →\n    (root : Fin size ⊕ Fin sinks) →\n      (feature : Fin size → Fin n) →\n        (next : Fin size → Bool → Fin size ⊕ Fin sinks) →\n          (∀ (v : Fin size ⊕ Fin sinks), Relation.ReflTransGen (SharpLawExactWorthNodeDecision.Edge next) root v) →\n            (∀ (v : Fin size ⊕ Fin sinks), ¬Relation.TransGen (SharpLawExactWorthNodeDecision.Edge next) v v) →\n              (∀ (u v : Fin size),\n                  Relation.TransGen (SharpLawExactWorthNodeDecision.Edge next) (Sum.inl u) (Sum.inl v) →\n                    feature u ≠ feature v) →\n                SharpLawExactWorthNodeDecision.DecisionGraph n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "size",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.size",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "sinks",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.sinks",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "root",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.root",
+          "type": "Fin size ⊕ Fin sinks"
+        },
+        {
+          "binder": "explicit",
+          "name": "feature",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.feature",
+          "type": "Fin size → Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "next",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.next",
+          "type": "Fin size → Bool → Fin size ⊕ Fin sinks"
+        },
+        {
+          "binder": "explicit",
+          "name": "reach",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.reach",
+          "type": "∀ (v : Fin size ⊕ Fin sinks), Relation.ReflTransGen (SharpLawExactWorthNodeDecision.Edge next) root v"
+        },
+        {
+          "binder": "explicit",
+          "name": "acyclic",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.acyclic",
+          "type": "∀ (v : Fin size ⊕ Fin sinks), ¬Relation.TransGen (SharpLawExactWorthNodeDecision.Edge next) v v"
+        },
+        {
+          "binder": "explicit",
+          "name": "readOnce",
+          "projection": "SharpLawExactWorthNodeDecision.DecisionGraph.readOnce",
+          "type": "∀ (u v : Fin size), Relation.TransGen (SharpLawExactWorthNodeDecision.Edge next) (Sum.inl u) (Sum.inl v) → feature u ≠ feature v"
+        }
+      ],
+      "kind": "structure",
+      "name": "SharpLawExactWorthNodeDecision.DecisionGraph",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.DecisionGraph.final",
+      "type": "{n : ℕ} → (G : SharpLawExactWorthNodeDecision.DecisionGraph n) → (Fin n → Bool) → Fin G.size ⊕ Fin G.sinks",
+      "value": "fun {n : ℕ} (G : SharpLawExactWorthNodeDecision.DecisionGraph n) (x : Fin n → Bool) => (G.step x)^[G.size] G.root"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.DecisionGraph.step",
+      "type": "{n : ℕ} →\n  (G : SharpLawExactWorthNodeDecision.DecisionGraph n) →\n    (Fin n → Bool) → Fin G.size ⊕ Fin G.sinks → Fin G.size ⊕ Fin G.sinks",
+      "value": "fun {n : ℕ} (G : SharpLawExactWorthNodeDecision.DecisionGraph n) (x : Fin n → Bool) (x_1 : Fin G.size ⊕ Fin G.sinks) =>\n  match x_1 with\n  | Sum.inl u => G.next u (x (G.feature u))\n  | Sum.inr t => Sum.inr t"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.Edge",
+      "type": "{size sinks : ℕ} → (Fin size → Bool → Fin size ⊕ Fin sinks) → Fin size ⊕ Fin sinks → Fin size ⊕ Fin sinks → Prop",
+      "value": "fun {size sinks : ℕ} (next : Fin size → Bool → Fin size ⊕ Fin sinks) (a b : Fin size ⊕ Fin sinks) =>\n  ∃ (u : Fin size) (c : Bool), a = Sum.inl u ∧ next u c = b"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.bitMean",
+      "type": "{n : ℕ} → ℝ → ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (h : (Fin n → Bool) → ℝ) => ∑ x : Fin n → Bool, SharpLawExactWorthNodeDecision.bitProb p x * h x"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.bitProb",
+      "type": "{n : ℕ} → ℝ → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (x : Fin n → Bool) => ∏ i : Fin n, if x i = true then p else 1 - p"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.bitSum",
+      "type": "{n : ℕ} → ℝ → ℝ → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (p w : ℝ) (x : Fin n → Bool) => w * ∑ i : Fin n, ((if x i = true then 1 else 0) - p)"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.bitVar",
+      "type": "{n : ℕ} → ℝ → ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (h : (Fin n → Bool) → ℝ) =>\n  SharpLawExactWorthNodeDecision.bitMean p fun (x : Fin n → Bool) =>\n    (h x - SharpLawExactWorthNodeDecision.bitMean p h) ^ 2"
+    },
+    {
+      "equations": [
+        {
+          "name": "SharpLawExactWorthNodeDecision.cStar.eq_1",
+          "statement": "SharpLawExactWorthNodeDecision.cStar = (256 / 243) ^ (1 / 3)"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.cStar",
+      "type": "ℝ",
+      "value": "(256 / 243) ^ (1 / 3)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "SharpLawExactWorthNodeDecision.exchangeScale.eq_1",
+          "statement": "∀ (p w : ℝ) (S : ℕ), SharpLawExactWorthNodeDecision.exchangeScale p w S = w ^ 2 * (p * (1 - p)) * ((↑S : ℝ) / √(p * (1 - p))) ^ (2 / 3)"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "type": "ℝ → ℝ → ℕ → ℝ",
+      "value": "fun (p w : ℝ) (S : ℕ) => w ^ 2 * (p * (1 - p)) * (↑S / √(p * (1 - p))) ^ (2 / 3)",
+      "value_typed": "fun (p w : ℝ) (S : ℕ) => w ^ 2 * (p * (1 - p)) * ((↑S : ℝ) / √(p * (1 - p))) ^ (2 / 3)"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.explainedVar",
+      "type": "{n : ℕ} → ℝ → SharpLawExactWorthNodeDecision.DecisionGraph n → ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (G : SharpLawExactWorthNodeDecision.DecisionGraph n) (f : (Fin n → Bool) → ℝ) =>\n  SharpLawExactWorthNodeDecision.bitVar p (SharpLawExactWorthNodeDecision.prediction p G f)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SharpLawExactWorthNodeDecision.kappa.eq_1",
+          "statement": "SharpLawExactWorthNodeDecision.kappa = 4 / 3 ^ (5 / 3)"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.kappa",
+      "type": "ℝ",
+      "value": "4 / 3 ^ (5 / 3)"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.linearWorth",
+      "type": "{n : ℕ} → (Fin n → ℝ) → ℕ → ℝ",
+      "value": "fun {n : ℕ} (w : Fin n → ℝ) (k : ℕ) => ∑ i : Fin n with ↑i < k, w i ^ 2",
+      "value_typed": "fun {n : ℕ} (w : Fin n → ℝ) (k : ℕ) => ∑ i : Fin n with (↑i : ℕ) < k, w i ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.optEV",
+      "type": "{n : ℕ} → ℝ → ((Fin n → Bool) → ℝ) → ℕ → ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (f : (Fin n → Bool) → ℝ) (S : ℕ) =>\n  sSup\n    {v : ℝ |\n      ∃ (G : SharpLawExactWorthNodeDecision.DecisionGraph n),\n        G.size ≤ S ∧ SharpLawExactWorthNodeDecision.explainedVar p G f = v}"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.prediction",
+      "type": "{n : ℕ} → ℝ → SharpLawExactWorthNodeDecision.DecisionGraph n → ((Fin n → Bool) → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (p : ℝ) (G : SharpLawExactWorthNodeDecision.DecisionGraph n) (f : (Fin n → Bool) → ℝ) (x : Fin n → Bool) =>\n  (∑ y : Fin n → Bool with G.final y = G.final x, SharpLawExactWorthNodeDecision.bitProb p y * f y) /\n    ∑ y : Fin n → Bool with G.final y = G.final x, SharpLawExactWorthNodeDecision.bitProb p y"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.signSum",
+      "type": "{n : ℕ} → (Fin n → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (w : Fin n → ℝ) (x : Fin n → Bool) => ∑ i : Fin n, w i * if x i = true then 1 else -1"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLawExactWorthNodeDecision.uniformMean",
+      "type": "(ℝ → ℝ) → ℝ",
+      "value": "fun (φ : ℝ → ℝ) => 1 / (2 * √3) * ∫ (t : ℝ) in -√3..√3, φ t"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.arbitrary_weights_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.arbitrary_weights_constant",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.cStar",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.exchange_rate_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.fair_sign_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.kappa",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.optEV",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.prediction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.rare_ones_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.uniformMean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLawExactWorthNodeDecision.uniformMean",
+      "details": [
+        "Real.sqrt",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.arbitrary_weights_bound",
+      "statement": "∀ (δ : ℝ), 0 < δ → ∃ (S₁ : ℕ), ∀ (S n : ℕ) (w : Fin n → ℝ), S₁ ≤ S → (∀ (i : Fin n), 0 < w i) → Antitone w → SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum w) S ≤ (1 + SharpLawExactWorthNodeDecision.cStar + δ) * SharpLawExactWorthNodeDecision.linearWorth w ⌈↑S ^ (2 / 3)⌉₊",
+      "statement_sha256": "2a8acb91827b3d01b8a735c893ba69aa36396b4f57360843e27218c346849261",
+      "statement_typed": "∀ (δ : ℝ), 0 < δ → ∃ (S₁ : ℕ), ∀ (S n : ℕ) (w : Fin n → ℝ), S₁ ≤ S → (∀ (i : Fin n), 0 < w i) → Antitone w → SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum w) S ≤ (1 + SharpLawExactWorthNodeDecision.cStar + δ) * SharpLawExactWorthNodeDecision.linearWorth w ⌈(↑S : ℝ) ^ (2 / 3)⌉₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.arbitrary_weights_constant",
+      "statement": "∀ C < SharpLawExactWorthNodeDecision.cStar, ¬∀ (δ : ℝ), 0 < δ → ∃ (S₁ : ℕ), ∀ (S n : ℕ) (w : Fin n → ℝ), S₁ ≤ S → (∀ (i : Fin n), 0 < w i) → Antitone w → SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum w) S ≤ (C + δ) * SharpLawExactWorthNodeDecision.linearWorth w ⌈↑S ^ (2 / 3)⌉₊",
+      "statement_sha256": "64b31e046d21b6039c85023745a4c549d2cc87404014d304a449a6dcc0b5c128",
+      "statement_typed": "∀ C < SharpLawExactWorthNodeDecision.cStar, ¬∀ (δ : ℝ), 0 < δ → ∃ (S₁ : ℕ), ∀ (S n : ℕ) (w : Fin n → ℝ), S₁ ≤ S → (∀ (i : Fin n), 0 < w i) → Antitone w → SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum w) S ≤ (C + δ) * SharpLawExactWorthNodeDecision.linearWorth w ⌈(↑S : ℝ) ^ (2 / 3)⌉₊"
+    },
+    {
+      "name": "SharpLawExactWorthNodeDecision.exchange_rate_limit",
+      "statement": "∀ (p : ℝ), 0 < p → p < 1 → ∀ (n : ℕ → ℕ) (w : ℕ → ℝ), (∀ (S : ℕ), S ≤ n S) → (∀ (S : ℕ), 0 < w S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p (w S)) S / SharpLawExactWorthNodeDecision.exchangeScale p (w S) S) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa)",
+      "statement_sha256": "6db3c6db18803843c55306aef337684b71def360160b90d95e38e1647dbb5055"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.fair_sign_limit",
+      "statement": "∀ (n : ℕ → ℕ), (∀ (S : ℕ), S ≤ n S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum fun (x : Fin (n S)) => 1) S / ↑S ^ (2 / 3)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.cStar) ∧ SharpLawExactWorthNodeDecision.cStar = 2 ^ (2 / 3) * SharpLawExactWorthNodeDecision.kappa ∧ 1.017523 < SharpLawExactWorthNodeDecision.cStar ∧ SharpLawExactWorthNodeDecision.cStar < 1.017524",
+      "statement_sha256": "a04cadb1d403b3973137789af8814282b02719ffc56696d9e99ea6ff8deb3072",
+      "statement_typed": "∀ (n : ℕ → ℕ), (∀ (S : ℕ), S ≤ n S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum fun (x : Fin (n S)) => 1) S / (↑S : ℝ) ^ (2 / 3)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.cStar) ∧ SharpLawExactWorthNodeDecision.cStar = 2 ^ (2 / 3) * SharpLawExactWorthNodeDecision.kappa ∧ 1.017523 < SharpLawExactWorthNodeDecision.cStar ∧ SharpLawExactWorthNodeDecision.cStar < 1.017524"
+    },
+    {
+      "name": "SharpLawExactWorthNodeDecision.lower_bound",
+      "statement": "∀ (p δ : ℝ), 0 < p → p < 1 → 0 < δ → ∃ (S₀ : ℕ), ∀ (S n : ℕ) (w : ℝ), S₀ ≤ S → S ≤ n → 0 < w → (1 - δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S ≤ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S",
+      "statement_sha256": "7fa61a766656ca51e1036e92a5be1f721033ccd4234f72603e6d47601f182ef8"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+      "statement": "(∀ (n S : ℕ → ℕ) (p w : ℕ → ℝ) (G : (k : ℕ) → SharpLawExactWorthNodeDecision.DecisionGraph (n k)), (∀ (k : ℕ), 0 < p k) → (∀ (k : ℕ), p k < 1) → (∀ (k : ℕ), 0 < w k) → (∀ (k : ℕ), (G k).size ≤ S k) → Filter.Tendsto (fun (k : ℕ) => ↑(S k) * (p k * (1 - p k))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) / SharpLawExactWorthNodeDecision.exchangeScale (p k) (w k) (S k)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa) → ∀ (φ : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.bitMean (p k) fun (x : Fin (n k) → Bool) => φ (SharpLawExactWorthNodeDecision.prediction (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) x / √(SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k))))) Filter.atTop (nhds (SharpLawExactWorthNodeDecision.uniformMean ⇑φ))) ∧ ∀ (p : ℝ), 0 < p → p < 1 → ∃ (G : (S : ℕ) → SharpLawExactWorthNodeDecision.DecisionGraph S), (∀ (S : ℕ), (G S).size ≤ S) ∧ Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.explainedVar p (G S) (SharpLawExactWorthNodeDecision.bitSum p 1) / SharpLawExactWorthNodeDecision.exchangeScale p 1 S) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa)",
+      "statement_sha256": "9b221ccfe09ff1e90a7978662f1b11d77b2332207f95322d0b2002a17a9ebae1",
+      "statement_typed": "(∀ (n S : ℕ → ℕ) (p w : ℕ → ℝ) (G : (k : ℕ) → SharpLawExactWorthNodeDecision.DecisionGraph (n k)), (∀ (k : ℕ), 0 < p k) → (∀ (k : ℕ), p k < 1) → (∀ (k : ℕ), 0 < w k) → (∀ (k : ℕ), (G k).size ≤ S k) → Filter.Tendsto (fun (k : ℕ) => (↑(S k) : ℝ) * (p k * (1 - p k))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) / SharpLawExactWorthNodeDecision.exchangeScale (p k) (w k) (S k)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa) → ∀ (φ : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.bitMean (p k) fun (x : Fin (n k) → Bool) => (φ : ℝ → ℝ) (SharpLawExactWorthNodeDecision.prediction (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) x / √(SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k))))) Filter.atTop (nhds (SharpLawExactWorthNodeDecision.uniformMean (⇑φ : ℝ → ℝ)))) ∧ ∀ (p : ℝ), 0 < p → p < 1 → ∃ (G : (S : ℕ) → SharpLawExactWorthNodeDecision.DecisionGraph S), (∀ (S : ℕ), (G S).size ≤ S) ∧ Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.explainedVar p (G S) (SharpLawExactWorthNodeDecision.bitSum p 1) / SharpLawExactWorthNodeDecision.exchangeScale p 1 S) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa)"
+    },
+    {
+      "name": "SharpLawExactWorthNodeDecision.optimum_attained",
+      "statement": "∀ (n : ℕ) (p : ℝ) (f : (Fin n → Bool) → ℝ) (S : ℕ), IsGreatest {v : ℝ | ∃ (G : SharpLawExactWorthNodeDecision.DecisionGraph n), G.size ≤ S ∧ SharpLawExactWorthNodeDecision.explainedVar p G f = v} (SharpLawExactWorthNodeDecision.optEV p f S)",
+      "statement_sha256": "a5ca15c37d009d9c64cbb5d955b8e7abdc4bc123dcfa6cb67ff5182ddb210e6f"
+    },
+    {
+      "name": "SharpLawExactWorthNodeDecision.path_ends_at_sink",
+      "statement": "∀ (n : ℕ) (G : SharpLawExactWorthNodeDecision.DecisionGraph n) (x : Fin n → Bool), ∃ (t : Fin G.sinks), G.final x = Sum.inr t",
+      "statement_sha256": "d1e5b48be8b6fe4a7694d698bf50e199cfb10625dece9f1ba3e1821e73bd316f"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+      "statement": "∀ (n S : ℕ) (p w : ℝ), 0 < p → p ≤ 1 / 2 → 0 < w → 1 ≤ S → S ≤ n → w ^ 2 * (p * (1 - p)) * ((1 - (1 - p) ^ S) / p) ≤ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ∧ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ≤ w ^ 2 * (p * (1 - p)) * ↑S",
+      "statement_sha256": "60383557b55db887cdf28e780a178337165d314d702de040fd5d671d83c62982",
+      "statement_typed": "∀ (n S : ℕ) (p w : ℝ), 0 < p → p ≤ 1 / 2 → 0 < w → 1 ≤ S → S ≤ n → w ^ 2 * (p * (1 - p)) * ((1 - (1 - p) ^ S) / p) ≤ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ∧ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ≤ w ^ 2 * (p * (1 - p)) * (↑S : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.rare_ones_limit",
+      "statement": "∀ (n S : ℕ → ℕ) (p w : ℕ → ℝ), (∀ (k : ℕ), 0 < p k) → (∀ (k : ℕ), p k ≤ 1 / 2) → (∀ (k : ℕ), 0 < w k) → (∀ (k : ℕ), 1 ≤ S k) → (∀ (k : ℕ), S k ≤ n k) → Filter.Tendsto (fun (k : ℕ) => ↑(S k) * p k) Filter.atTop (nhds 0) → Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.optEV (p k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) (S k) / (w k ^ 2 * (p k * (1 - p k)) * ↑(S k))) Filter.atTop (nhds 1)",
+      "statement_sha256": "72ccd616f19e6d616e3f7bfc5d63e8665ad18b98d6cfa93469bfe082376c46b8",
+      "statement_typed": "∀ (n S : ℕ → ℕ) (p w : ℕ → ℝ), (∀ (k : ℕ), 0 < p k) → (∀ (k : ℕ), p k ≤ 1 / 2) → (∀ (k : ℕ), 0 < w k) → (∀ (k : ℕ), 1 ≤ S k) → (∀ (k : ℕ), S k ≤ n k) → Filter.Tendsto (fun (k : ℕ) => (↑(S k) : ℝ) * p k) Filter.atTop (nhds 0) → Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.optEV (p k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) (S k) / (w k ^ 2 * (p k * (1 - p k)) * (↑(S k) : ℝ))) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+      "statement": "((0.640999 < SharpLawExactWorthNodeDecision.kappa ∧ SharpLawExactWorthNodeDecision.kappa < 0.641) ∧ SharpLawExactWorthNodeDecision.cStar = 2 ^ (2 / 3) * SharpLawExactWorthNodeDecision.kappa ∧ 1.017523 < SharpLawExactWorthNodeDecision.cStar ∧ SharpLawExactWorthNodeDecision.cStar < 1.017524) ∧ (∀ (n : ℕ → ℕ), (∀ (S : ℕ), S ≤ n S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum fun (x : Fin (n S)) => 1) S / ↑S ^ (2 / 3)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.cStar)) ∧ (∀ (p : ℝ), 0 < p → p < 1 → ∀ (n : ℕ → ℕ) (w : ℕ → ℝ), (∀ (S : ℕ), S ≤ n S) → (∀ (S : ℕ), 0 < w S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p (w S)) S / SharpLawExactWorthNodeDecision.exchangeScale p (w S) S) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa)) ∧ (∀ (δ : ℝ), 0 < δ → ∃ (M : ℝ), ∀ (n S : ℕ) (p w : ℝ), 0 < p → p < 1 → 0 < w → 1 ≤ S → M ≤ ↑S * (p * (1 - p)) → SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ≤ (1 + δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S) ∧ (∀ (p δ : ℝ), 0 < p → p < 1 → 0 < δ → ∃ (S₀ : ℕ), ∀ (S n : ℕ) (w : ℝ), S₀ ≤ S → S ≤ n → 0 < w → (1 - δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S ≤ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S) ∧ ∀ (n S : ℕ → ℕ) (p w : ℕ → ℝ) (G : (k : ℕ) → SharpLawExactWorthNodeDecision.DecisionGraph (n k)), (∀ (k : ℕ), 0 < p k) → (∀ (k : ℕ), p k < 1) → (∀ (k : ℕ), 0 < w k) → (∀ (k : ℕ), (G k).size ≤ S k) → Filter.Tendsto (fun (k : ℕ) => ↑(S k) * (p k * (1 - p k))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) / SharpLawExactWorthNodeDecision.exchangeScale (p k) (w k) (S k)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa) → ∀ (φ : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.bitMean (p k) fun (x : Fin (n k) → Bool) => φ (SharpLawExactWorthNodeDecision.prediction (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) x / √(SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k))))) Filter.atTop (nhds (SharpLawExactWorthNodeDecision.uniformMean ⇑φ))",
+      "statement_sha256": "368d8950677477da5df5e21b6e45fb39bb6c66c8e20ded360b53833e3642d218",
+      "statement_typed": "((0.640999 < SharpLawExactWorthNodeDecision.kappa ∧ SharpLawExactWorthNodeDecision.kappa < 0.641) ∧ SharpLawExactWorthNodeDecision.cStar = 2 ^ (2 / 3) * SharpLawExactWorthNodeDecision.kappa ∧ 1.017523 < SharpLawExactWorthNodeDecision.cStar ∧ SharpLawExactWorthNodeDecision.cStar < 1.017524) ∧ (∀ (n : ℕ → ℕ), (∀ (S : ℕ), S ≤ n S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV (1 / 2) (SharpLawExactWorthNodeDecision.signSum fun (x : Fin (n S)) => 1) S / (↑S : ℝ) ^ (2 / 3)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.cStar)) ∧ (∀ (p : ℝ), 0 < p → p < 1 → ∀ (n : ℕ → ℕ) (w : ℕ → ℝ), (∀ (S : ℕ), S ≤ n S) → (∀ (S : ℕ), 0 < w S) → Filter.Tendsto (fun (S : ℕ) => SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p (w S)) S / SharpLawExactWorthNodeDecision.exchangeScale p (w S) S) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa)) ∧ (∀ (δ : ℝ), 0 < δ → ∃ (M : ℝ), ∀ (n S : ℕ) (p w : ℝ), 0 < p → p < 1 → 0 < w → 1 ≤ S → M ≤ (↑S : ℝ) * (p * (1 - p)) → SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ≤ (1 + δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S) ∧ (∀ (p δ : ℝ), 0 < p → p < 1 → 0 < δ → ∃ (S₀ : ℕ), ∀ (S n : ℕ) (w : ℝ), S₀ ≤ S → S ≤ n → 0 < w → (1 - δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S ≤ SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S) ∧ ∀ (n S : ℕ → ℕ) (p w : ℕ → ℝ) (G : (k : ℕ) → SharpLawExactWorthNodeDecision.DecisionGraph (n k)), (∀ (k : ℕ), 0 < p k) → (∀ (k : ℕ), p k < 1) → (∀ (k : ℕ), 0 < w k) → (∀ (k : ℕ), (G k).size ≤ S k) → Filter.Tendsto (fun (k : ℕ) => (↑(S k) : ℝ) * (p k * (1 - p k))) Filter.atTop Filter.atTop → Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) / SharpLawExactWorthNodeDecision.exchangeScale (p k) (w k) (S k)) Filter.atTop (nhds SharpLawExactWorthNodeDecision.kappa) → ∀ (φ : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (k : ℕ) => SharpLawExactWorthNodeDecision.bitMean (p k) fun (x : Fin (n k) → Bool) => (φ : ℝ → ℝ) (SharpLawExactWorthNodeDecision.prediction (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k)) x / √(SharpLawExactWorthNodeDecision.explainedVar (p k) (G k) (SharpLawExactWorthNodeDecision.bitSum (p k) (w k))))) Filter.atTop (nhds (SharpLawExactWorthNodeDecision.uniformMean (⇑φ : ℝ → ℝ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLawExactWorthNodeDecision.upper_bound",
+      "statement": "∀ (δ : ℝ), 0 < δ → ∃ (M : ℝ), ∀ (n S : ℕ) (p w : ℝ), 0 < p → p < 1 → 0 < w → 1 ≤ S → M ≤ ↑S * (p * (1 - p)) → SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ≤ (1 + δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S",
+      "statement_sha256": "98842bc823b2f57b0aef2229546a2b2eed52b70ced46745525f0335608f070fa",
+      "statement_typed": "∀ (δ : ℝ), 0 < δ → ∃ (M : ℝ), ∀ (n S : ℕ) (p w : ℝ), 0 < p → p < 1 → 0 < w → 1 ≤ S → M ≤ (↑S : ℝ) * (p * (1 - p)) → SharpLawExactWorthNodeDecision.optEV p (SharpLawExactWorthNodeDecision.bitSum p w) S ≤ (1 + δ) * SharpLawExactWorthNodeDecision.kappa * SharpLawExactWorthNodeDecision.exchangeScale p w S"
+    }
+  ]
+}

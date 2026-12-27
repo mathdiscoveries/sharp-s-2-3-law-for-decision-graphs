@@ -1,0 +1,114 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The asymptotic worth of a decision graph on sums of independent bits: Lean 4 formalization",
+  "description": "Unconditional Lean 4 proofs of 12 of 12 compared theorems (0 sorry in the proved library and solution, 0 native_decide). A decision graph is a decision tree whose branches may merge; each node tests one bit, and no path tests a bit twice. Let f = w∑(X_i - p) for n independent bits with Pr(X_i = 1) = p, 0<p<1, w>0, and let OPT(S) be the largest variance of E[f | sink] over graphs with at most S test nodes. Put s = √(p(1 - p)), g = w²s², κ = 4/3^(5/3). For fixed p and n≥S, OPT(S)/(g(S/s)^(2/3)) tends to κ as S→∞. The upper bound is uniform in n, p and w as Ss²→∞. For fair signs of weight 1 and n≥S, OPT(S)/S^(2/3) tends to (256/243)^(1/3). Along graphs with at most S test nodes, if Var(E[f | sink])/(g(S/s)^(2/3))→κ and Ss²→∞, the standardized prediction converges in law to the uniform distribution on [-√3, √3]. Also proved: bounds for p≤1/2, n≥S≥1, and for fair signs with positive nonincreasing weights and large S. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sharp-s-2-3-law-for-decision-graphs",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "decision graphs",
+    "branching programs",
+    "explained variance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25689715",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/sharp-s-2-3-law-for-decision-graphs",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://eccc.weizmann.ac.il/report/2021/083",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1109/FOCS46700.2020.00038",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.04629v1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.ICALP.2023.39",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-27819-1_34",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.2",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2014.618",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2110.00392",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2110.09626",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.4169/000298909X474855",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1137/17M1125923",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1906.03743",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2005.07445",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/jcss.2001.1796",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2206.09390",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Written by AI systems. The human author curates the release and has not refereed the proof. No human mathematician has yet refereed the proof."
+}

@@ -1,0 +1,188 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "aefee686059152d3e28779534114046935306360ed8a6d9ab3d9acd6bec5e48e",
+    "lake-manifest.json": "6c91b95ef1dca47e3e4816cced37817c801c4c98e43c44fa4f6c5111532f83dd",
+    "lakefile.toml": "34a314353d5b036f571c3a78f0a1e3c36f958dab1a95c1d95937e0471a3ffb58",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "6950dd68e472f6bf8ba81912d9cfc2a1db7c8a43b9172522dd60d1c3c6219f1c",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.arbitrary_weights_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.arbitrary_weights_constant",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.cStar",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.exchangeScale",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.exchange_rate_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.fair_sign_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.kappa",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.optEV",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.prediction",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.rare_ones_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.uniformMean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLawExactWorthNodeDecision.uniformMean",
+        "details": [
+          "Real.sqrt",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SharpLawExactWorthNodeDecision.arbitrary_weights_bound": "∃ (δ : ℝ) (_ : 0 < δ), True",
+      "SharpLawExactWorthNodeDecision.arbitrary_weights_constant": "∃ (C : ℝ) (_ : C < SharpLawExactWorthNodeDecision.cStar), True",
+      "SharpLawExactWorthNodeDecision.exchange_rate_limit": "∃ (p : ℝ) (_ : 0 < p) (_ : p < 1) (n : ℕ → ℕ) (w : ℕ → ℝ) (_ : ∀ (S : ℕ), S ≤ n S) (_ : ∀ (S : ℕ), 0 < w S), True",
+      "SharpLawExactWorthNodeDecision.fair_sign_limit": "∃ (n : ℕ → ℕ) (_ : ∀ (S : ℕ), S ≤ n S), True",
+      "SharpLawExactWorthNodeDecision.lower_bound": "∃ (p : ℝ) (δ : ℝ) (_ : 0 < p) (_ : p < 1) (_ : 0 < δ), True",
+      "SharpLawExactWorthNodeDecision.near_optimal_uniform": "True",
+      "SharpLawExactWorthNodeDecision.optimum_attained": "∃ (n : ℕ) (p : ℝ) (f : (Fin n → Bool) → ℝ) (S : ℕ), True",
+      "SharpLawExactWorthNodeDecision.path_ends_at_sink": "∃ (n : ℕ) (G : SharpLawExactWorthNodeDecision.DecisionGraph n) (x : Fin n → Bool), True",
+      "SharpLawExactWorthNodeDecision.rare_ones_bounds": "∃ (n : ℕ) (S : ℕ) (p : ℝ) (w : ℝ) (_ : 0 < p) (_ : p ≤ 1 / 2) (_ : 0 < w) (_ : 1 ≤ S) (_ : S ≤ n), True",
+      "SharpLawExactWorthNodeDecision.rare_ones_limit": "∃ (n : ℕ → ℕ) (S : ℕ → ℕ) (p : ℕ → ℝ) (w : ℕ → ℝ) (_ : ∀ (k : ℕ), 0 < p k) (_ : ∀ (k : ℕ), p k ≤ 1 / 2) (_ : ∀ (k : ℕ), 0 < w k) (_ : ∀ (k : ℕ), 1 ≤ S k) (_ : ∀ (k : ℕ), S k ≤ n k) (_ : Filter.Tendsto (fun (k : ℕ) => ↑(S k) * p k) Filter.atTop (nhds 0)), True",
+      "SharpLawExactWorthNodeDecision.sharp_exchange_law": "True",
+      "SharpLawExactWorthNodeDecision.upper_bound": "∃ (δ : ℝ) (_ : 0 < δ), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SharpLawExactWorthNodeDecision.arbitrary_weights_bound": "2a8acb91827b3d01b8a735c893ba69aa36396b4f57360843e27218c346849261",
+      "SharpLawExactWorthNodeDecision.arbitrary_weights_constant": "64b31e046d21b6039c85023745a4c549d2cc87404014d304a449a6dcc0b5c128",
+      "SharpLawExactWorthNodeDecision.exchange_rate_limit": "6db3c6db18803843c55306aef337684b71def360160b90d95e38e1647dbb5055",
+      "SharpLawExactWorthNodeDecision.fair_sign_limit": "a04cadb1d403b3973137789af8814282b02719ffc56696d9e99ea6ff8deb3072",
+      "SharpLawExactWorthNodeDecision.lower_bound": "7fa61a766656ca51e1036e92a5be1f721033ccd4234f72603e6d47601f182ef8",
+      "SharpLawExactWorthNodeDecision.near_optimal_uniform": "9b221ccfe09ff1e90a7978662f1b11d77b2332207f95322d0b2002a17a9ebae1",
+      "SharpLawExactWorthNodeDecision.optimum_attained": "a5ca15c37d009d9c64cbb5d955b8e7abdc4bc123dcfa6cb67ff5182ddb210e6f",
+      "SharpLawExactWorthNodeDecision.path_ends_at_sink": "d1e5b48be8b6fe4a7694d698bf50e199cfb10625dece9f1ba3e1821e73bd316f",
+      "SharpLawExactWorthNodeDecision.rare_ones_bounds": "60383557b55db887cdf28e780a178337165d314d702de040fd5d671d83c62982",
+      "SharpLawExactWorthNodeDecision.rare_ones_limit": "72ccd616f19e6d616e3f7bfc5d63e8665ad18b98d6cfa93469bfe082376c46b8",
+      "SharpLawExactWorthNodeDecision.sharp_exchange_law": "368d8950677477da5df5e21b6e45fb39bb6c66c8e20ded360b53833e3642d218",
+      "SharpLawExactWorthNodeDecision.upper_bound": "98842bc823b2f57b0aef2229546a2b2eed52b70ced46745525f0335608f070fa"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SharpLawExactWorthNodeDecision"
+}

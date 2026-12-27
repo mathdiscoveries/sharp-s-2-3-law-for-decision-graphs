@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpLawExactWorthNodeDecision.sharp_exchange_law",
+    "SharpLawExactWorthNodeDecision.upper_bound",
+    "SharpLawExactWorthNodeDecision.lower_bound",
+    "SharpLawExactWorthNodeDecision.exchange_rate_limit",
+    "SharpLawExactWorthNodeDecision.fair_sign_limit",
+    "SharpLawExactWorthNodeDecision.near_optimal_uniform",
+    "SharpLawExactWorthNodeDecision.rare_ones_bounds",
+    "SharpLawExactWorthNodeDecision.rare_ones_limit",
+    "SharpLawExactWorthNodeDecision.arbitrary_weights_bound",
+    "SharpLawExactWorthNodeDecision.arbitrary_weights_constant",
+    "SharpLawExactWorthNodeDecision.path_ends_at_sink",
+    "SharpLawExactWorthNodeDecision.optimum_attained"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

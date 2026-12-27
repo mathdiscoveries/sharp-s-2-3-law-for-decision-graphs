@@ -1,0 +1,466 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import SharpLawExactWorthNodeDecision
+
+/-!
+# Axioms
+
+The 394 explicitly listed declarations below are 328 theorems, beginning with the 12 compared theorems, and 66
+definitions, structures and inductive types. The axioms reported for them are among `propext`, `Classical.choice` and
+`Quot.sound`.
+-/
+
+-- The compared theorems, in the order of `comparator.json`
+#print axioms SharpLawExactWorthNodeDecision.sharp_exchange_law
+#print axioms SharpLawExactWorthNodeDecision.upper_bound
+#print axioms SharpLawExactWorthNodeDecision.lower_bound
+#print axioms SharpLawExactWorthNodeDecision.exchange_rate_limit
+#print axioms SharpLawExactWorthNodeDecision.fair_sign_limit
+#print axioms SharpLawExactWorthNodeDecision.near_optimal_uniform
+#print axioms SharpLawExactWorthNodeDecision.rare_ones_bounds
+#print axioms SharpLawExactWorthNodeDecision.rare_ones_limit
+#print axioms SharpLawExactWorthNodeDecision.arbitrary_weights_bound
+#print axioms SharpLawExactWorthNodeDecision.arbitrary_weights_constant
+#print axioms SharpLawExactWorthNodeDecision.path_ends_at_sink
+#print axioms SharpLawExactWorthNodeDecision.optimum_attained
+
+-- Defs.lean
+#print axioms SharpLawExactWorthNodeDecision.Edge
+#print axioms SharpLawExactWorthNodeDecision.DecisionGraph
+#print axioms SharpLawExactWorthNodeDecision.DecisionGraph.step
+#print axioms SharpLawExactWorthNodeDecision.DecisionGraph.final
+#print axioms SharpLawExactWorthNodeDecision.bitProb
+#print axioms SharpLawExactWorthNodeDecision.bitMean
+#print axioms SharpLawExactWorthNodeDecision.bitVar
+#print axioms SharpLawExactWorthNodeDecision.prediction
+#print axioms SharpLawExactWorthNodeDecision.explainedVar
+#print axioms SharpLawExactWorthNodeDecision.optEV
+#print axioms SharpLawExactWorthNodeDecision.bitSum
+#print axioms SharpLawExactWorthNodeDecision.signSum
+#print axioms SharpLawExactWorthNodeDecision.linearWorth
+#print axioms SharpLawExactWorthNodeDecision.kappa
+#print axioms SharpLawExactWorthNodeDecision.cStar
+#print axioms SharpLawExactWorthNodeDecision.exchangeScale
+#print axioms SharpLawExactWorthNodeDecision.uniformMean
+
+-- Examples.lean
+#print axioms SharpLawExactWorthNodeDecision.rank_lt_of_transGen
+#print axioms SharpLawExactWorthNodeDecision.noTest
+#print axioms SharpLawExactWorthNodeDecision.oneTestNext
+#print axioms SharpLawExactWorthNodeDecision.oneTest
+#print axioms SharpLawExactWorthNodeDecision.diamondNext
+#print axioms SharpLawExactWorthNodeDecision.diamondFeature
+#print axioms SharpLawExactWorthNodeDecision.diamondRank
+#print axioms SharpLawExactWorthNodeDecision.diamondRank_lt
+#print axioms SharpLawExactWorthNodeDecision.diamond
+#print axioms SharpLawExactWorthNodeDecision.size_ne_two
+#print axioms SharpLawExactWorthNodeDecision.diamond_merge
+#print axioms SharpLawExactWorthNodeDecision.diamond_apart
+#print axioms SharpLawExactWorthNodeDecision.univ_one
+#print axioms SharpLawExactWorthNodeDecision.univ_two
+#print axioms SharpLawExactWorthNodeDecision.sum_one
+#print axioms SharpLawExactWorthNodeDecision.sum_two
+
+-- Paths.lean
+#print axioms SharpLawExactWorthNodeDecision.step_iterate_sink
+#print axioms SharpLawExactWorthNodeDecision.transGen_of_iterate
+#print axioms SharpLawExactWorthNodeDecision.final_eq_of_iterate
+#print axioms SharpLawExactWorthNodeDecision.SysEdge
+#print axioms SharpLawExactWorthNodeDecision.sysStep
+#print axioms SharpLawExactWorthNodeDecision.exists_graph
+
+-- Bits.lean
+#print axioms SharpLawExactWorthNodeDecision.bitProb_pos
+#print axioms SharpLawExactWorthNodeDecision.sum_bitProb
+#print axioms SharpLawExactWorthNodeDecision.bitMean_const
+#print axioms SharpLawExactWorthNodeDecision.bitMean_add
+#print axioms SharpLawExactWorthNodeDecision.bitMean_sub
+#print axioms SharpLawExactWorthNodeDecision.bitMean_mul_left
+#print axioms SharpLawExactWorthNodeDecision.bitMean_sum
+#print axioms SharpLawExactWorthNodeDecision.bitMean_mono
+#print axioms SharpLawExactWorthNodeDecision.bitProb_update
+#print axioms SharpLawExactWorthNodeDecision.bitMean_bit
+#print axioms SharpLawExactWorthNodeDecision.bitMean_prediction_mul
+#print axioms SharpLawExactWorthNodeDecision.bitMean_prediction
+#print axioms SharpLawExactWorthNodeDecision.explainedVar_eq
+#print axioms SharpLawExactWorthNodeDecision.le_explainedVar
+#print axioms SharpLawExactWorthNodeDecision.bitMean_centred
+#print axioms SharpLawExactWorthNodeDecision.bitMean_bitSum
+
+-- Plays.lean
+#print axioms SharpLawExactWorthNodeDecision.mix
+#print axioms SharpLawExactWorthNodeDecision.sinkPairs
+#print axioms SharpLawExactWorthNodeDecision.Relaxed
+#print axioms SharpLawExactWorthNodeDecision.Wins
+#print axioms SharpLawExactWorthNodeDecision.exists_ge_of_mem_hull
+#print axioms SharpLawExactWorthNodeDecision.mixL
+#print axioms SharpLawExactWorthNodeDecision.wins_affine
+#print axioms SharpLawExactWorthNodeDecision.wins_mix
+#print axioms SharpLawExactWorthNodeDecision.wins_of_relaxed
+#print axioms SharpLawExactWorthNodeDecision.Realised
+#print axioms SharpLawExactWorthNodeDecision.realised_sinks
+#print axioms SharpLawExactWorthNodeDecision.label_update
+#print axioms SharpLawExactWorthNodeDecision.realised_insert
+#print axioms SharpLawExactWorthNodeDecision.realised_of_wins
+#print axioms SharpLawExactWorthNodeDecision.exists_graph_of_realised
+#print axioms SharpLawExactWorthNodeDecision.exists_graph_of_relaxed
+
+-- Sweeps.lean
+#print axioms SharpLawExactWorthNodeDecision.Known
+#print axioms SharpLawExactWorthNodeDecision.Known.mono
+#print axioms SharpLawExactWorthNodeDecision.Known.le
+#print axioms SharpLawExactWorthNodeDecision.Known.interpolate
+#print axioms SharpLawExactWorthNodeDecision.known_node
+#print axioms SharpLawExactWorthNodeDecision.halfWidth
+#print axioms SharpLawExactWorthNodeDecision.excess
+#print axioms SharpLawExactWorthNodeDecision.halfWidth_succ_le
+#print axioms SharpLawExactWorthNodeDecision.excess_nonneg
+#print axioms SharpLawExactWorthNodeDecision.excess_zero
+#print axioms SharpLawExactWorthNodeDecision.excess_eq_zero
+#print axioms SharpLawExactWorthNodeDecision.excess_lipschitz
+#print axioms SharpLawExactWorthNodeDecision.excess_succ_le
+#print axioms SharpLawExactWorthNodeDecision.sweep
+#print axioms SharpLawExactWorthNodeDecision.sweeps
+#print axioms SharpLawExactWorthNodeDecision.sum_halfWidth_le
+#print axioms SharpLawExactWorthNodeDecision.raise_parabola
+
+-- RoundCost.lean
+#print axioms SharpLawExactWorthNodeDecision.step_lower
+#print axioms SharpLawExactWorthNodeDecision.step_upper
+#print axioms SharpLawExactWorthNodeDecision.le_sum_step
+#print axioms SharpLawExactWorthNodeDecision.sum_step_le
+#print axioms SharpLawExactWorthNodeDecision.round_cost
+
+-- Parameters.lean
+#print axioms SharpLawExactWorthNodeDecision.exists_parameters
+
+-- Rounds.lean
+#print axioms SharpLawExactWorthNodeDecision.rounds
+#print axioms SharpLawExactWorthNodeDecision.exists_relaxed
+
+-- Optimum.lean
+#print axioms SharpLawExactWorthNodeDecision.kappa_pow
+#print axioms SharpLawExactWorthNodeDecision.kappa_pos
+#print axioms SharpLawExactWorthNodeDecision.rpow_third_pow
+#print axioms SharpLawExactWorthNodeDecision.rpow_two_thirds_pow
+#print axioms SharpLawExactWorthNodeDecision.kappa_mul_scale
+#print axioms SharpLawExactWorthNodeDecision.exchangeScale_pos
+#print axioms SharpLawExactWorthNodeDecision.exists_scale
+
+-- Lower.lean
+#print axioms SharpLawExactWorthNodeDecision.exists_near_optimal
+#print axioms SharpLawExactWorthNodeDecision.exists_ratio_tendsto
+
+-- Evolution.lean
+#print axioms SharpLawExactWorthNodeDecision.visits
+#print axioms SharpLawExactWorthNodeDecision.visitProb
+#print axioms SharpLawExactWorthNodeDecision.visits_nonneg
+#print axioms SharpLawExactWorthNodeDecision.visits_le_one
+#print axioms SharpLawExactWorthNodeDecision.visitProb_nonneg
+#print axioms SharpLawExactWorthNodeDecision.visitProb_le_one
+#print axioms SharpLawExactWorthNodeDecision.iterate_update
+#print axioms SharpLawExactWorthNodeDecision.visits_update
+#print axioms SharpLawExactWorthNodeDecision.final_eq_sum
+#print axioms SharpLawExactWorthNodeDecision.bitMean_final
+#print axioms SharpLawExactWorthNodeDecision.Harmonic
+#print axioms SharpLawExactWorthNodeDecision.bitMean_centred_final
+#print axioms SharpLawExactWorthNodeDecision.wellFounded_succ
+#print axioms SharpLawExactWorthNodeDecision.exists_harmonic
+#print axioms SharpLawExactWorthNodeDecision.massAfter
+#print axioms SharpLawExactWorthNodeDecision.sum_massAfter
+#print axioms SharpLawExactWorthNodeDecision.massAfter_univ
+#print axioms SharpLawExactWorthNodeDecision.massAfter_univ_inl
+#print axioms SharpLawExactWorthNodeDecision.ClosedUp
+#print axioms SharpLawExactWorthNodeDecision.massAfter_mem
+#print axioms SharpLawExactWorthNodeDecision.massAfter_nonneg
+#print axioms SharpLawExactWorthNodeDecision.chain_le
+
+-- Density.lean
+#print axioms SharpLawExactWorthNodeDecision.al
+#print axioms SharpLawExactWorthNodeDecision.be
+#print axioms SharpLawExactWorthNodeDecision.coef
+#print axioms SharpLawExactWorthNodeDecision.part
+#print axioms SharpLawExactWorthNodeDecision.dens
+#print axioms SharpLawExactWorthNodeDecision.nullPart
+#print axioms SharpLawExactWorthNodeDecision.dstep
+#print axioms SharpLawExactWorthNodeDecision.al_sq
+#print axioms SharpLawExactWorthNodeDecision.be_sq
+#print axioms SharpLawExactWorthNodeDecision.al_pos
+#print axioms SharpLawExactWorthNodeDecision.be_pos
+#print axioms SharpLawExactWorthNodeDecision.al_nonneg
+#print axioms SharpLawExactWorthNodeDecision.be_nonneg
+#print axioms SharpLawExactWorthNodeDecision.coef_pos
+#print axioms SharpLawExactWorthNodeDecision.al_neg
+#print axioms SharpLawExactWorthNodeDecision.be_neg
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_al
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_be
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_dens
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_coef
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_nullPart
+#print axioms SharpLawExactWorthNodeDecision.le_dstep
+#print axioms SharpLawExactWorthNodeDecision.dens_add_null
+#print axioms SharpLawExactWorthNodeDecision.quad_aux
+#print axioms SharpLawExactWorthNodeDecision.part_eq
+#print axioms SharpLawExactWorthNodeDecision.part_le_quad
+#print axioms SharpLawExactWorthNodeDecision.part_le_tangent
+#print axioms SharpLawExactWorthNodeDecision.part_mono
+#print axioms SharpLawExactWorthNodeDecision.width_le
+#print axioms SharpLawExactWorthNodeDecision.le_width
+#print axioms SharpLawExactWorthNodeDecision.nullPart_neg
+#print axioms SharpLawExactWorthNodeDecision.nullPart_mono
+#print axioms SharpLawExactWorthNodeDecision.measurable_al
+#print axioms SharpLawExactWorthNodeDecision.measurable_be
+#print axioms SharpLawExactWorthNodeDecision.measurable_coef
+#print axioms SharpLawExactWorthNodeDecision.measurable_part
+#print axioms SharpLawExactWorthNodeDecision.measurable_dens
+#print axioms SharpLawExactWorthNodeDecision.measurable_dstep
+#print axioms SharpLawExactWorthNodeDecision.abs_dstep_le
+#print axioms SharpLawExactWorthNodeDecision.abs_dens_le
+
+-- Potential.lean
+#print axioms SharpLawExactWorthNodeDecision.sg
+#print axioms SharpLawExactWorthNodeDecision.sg_sq
+#print axioms SharpLawExactWorthNodeDecision.abs_sg
+#print axioms SharpLawExactWorthNodeDecision.sg_mul_self
+#print axioms SharpLawExactWorthNodeDecision.measurable_sg
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_abs_sub
+#print axioms SharpLawExactWorthNodeDecision.intervalIntegrable_of_bound
+#print axioms SharpLawExactWorthNodeDecision.intervalIntegrable_sum
+#print axioms SharpLawExactWorthNodeDecision.integral_deriv_mul_sg
+#print axioms SharpLawExactWorthNodeDecision.integral_abs_sub
+#print axioms SharpLawExactWorthNodeDecision.pot
+#print axioms SharpLawExactWorthNodeDecision.slope
+#print axioms SharpLawExactWorthNodeDecision.continuous_pot
+#print axioms SharpLawExactWorthNodeDecision.measurable_slope
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_pot
+#print axioms SharpLawExactWorthNodeDecision.abs_slope_le
+#print axioms SharpLawExactWorthNodeDecision.pot_add
+#print axioms SharpLawExactWorthNodeDecision.slope_add
+#print axioms SharpLawExactWorthNodeDecision.IsLaw
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.abs_le_pot
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.abs_slope_le
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.pot_sub_le
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.pot_le
+#print axioms SharpLawExactWorthNodeDecision.integral_pot
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.integral_pot_sub
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.integral_tail
+
+-- Energy.lean
+#print axioms SharpLawExactWorthNodeDecision.energy
+#print axioms SharpLawExactWorthNodeDecision.exists_bound
+#print axioms SharpLawExactWorthNodeDecision.continuous_coef
+#print axioms SharpLawExactWorthNodeDecision.integral_dstep_ge
+#print axioms SharpLawExactWorthNodeDecision.hasDerivAt_energy
+
+-- Gain.lean
+#print axioms SharpLawExactWorthNodeDecision.stepMass
+#print axioms SharpLawExactWorthNodeDecision.sum_stepMass
+#print axioms SharpLawExactWorthNodeDecision.IsStep
+#print axioms SharpLawExactWorthNodeDecision.IsStep.P_nonneg
+#print axioms SharpLawExactWorthNodeDecision.IsStep.P_le_one
+#print axioms SharpLawExactWorthNodeDecision.IsStep.law_at
+#print axioms SharpLawExactWorthNodeDecision.IsStep.pot_eq
+#print axioms SharpLawExactWorthNodeDecision.IsStep.za
+#print axioms SharpLawExactWorthNodeDecision.IsStep.zb
+#print axioms SharpLawExactWorthNodeDecision.IsStep.abs_za
+#print axioms SharpLawExactWorthNodeDecision.IsStep.abs_zb
+#print axioms SharpLawExactWorthNodeDecision.IsStep.pot_nonneg
+#print axioms SharpLawExactWorthNodeDecision.IsStep.pot_self
+#print axioms SharpLawExactWorthNodeDecision.IsStep.pot_le_self
+#print axioms SharpLawExactWorthNodeDecision.IsStep.pot_eq_zero
+#print axioms SharpLawExactWorthNodeDecision.IsStep.pot_end
+#print axioms SharpLawExactWorthNodeDecision.IsStep.integral_pot
+#print axioms SharpLawExactWorthNodeDecision.IsStep.hasDerivAt_energy
+#print axioms SharpLawExactWorthNodeDecision.IsStep.deriv_ge
+#print axioms SharpLawExactWorthNodeDecision.IsStep.energy_start
+#print axioms SharpLawExactWorthNodeDecision.IsStep.energy_end
+#print axioms SharpLawExactWorthNodeDecision.IsStep.energy_ge
+#print axioms SharpLawExactWorthNodeDecision.IsStep.energy_step_mono
+#print axioms SharpLawExactWorthNodeDecision.sqrt_cmp
+#print axioms SharpLawExactWorthNodeDecision.coef_cmp
+#print axioms SharpLawExactWorthNodeDecision.gain_amgm
+#print axioms SharpLawExactWorthNodeDecision.IsStep.energy_step_gain
+
+-- Star.lean
+#print axioms SharpLawExactWorthNodeDecision.bZero
+#print axioms SharpLawExactWorthNodeDecision.uStar
+#print axioms SharpLawExactWorthNodeDecision.gainMax
+#print axioms SharpLawExactWorthNodeDecision.sqrt3_sq
+#print axioms SharpLawExactWorthNodeDecision.sqrt3_pos
+#print axioms SharpLawExactWorthNodeDecision.sqrt3_le
+#print axioms SharpLawExactWorthNodeDecision.bZero_sq
+#print axioms SharpLawExactWorthNodeDecision.bZero_pos
+#print axioms SharpLawExactWorthNodeDecision.one_le_bZero
+#print axioms SharpLawExactWorthNodeDecision.bZero_pow_four
+#print axioms SharpLawExactWorthNodeDecision.gainMax_pos
+#print axioms SharpLawExactWorthNodeDecision.uStar_sub
+#print axioms SharpLawExactWorthNodeDecision.uStar_of_lt
+#print axioms SharpLawExactWorthNodeDecision.abs_le_uStar
+#print axioms SharpLawExactWorthNodeDecision.uStar_pos
+#print axioms SharpLawExactWorthNodeDecision.uStar_le
+#print axioms SharpLawExactWorthNodeDecision.continuous_uStar
+#print axioms SharpLawExactWorthNodeDecision.al_uStar
+#print axioms SharpLawExactWorthNodeDecision.width_uStar
+#print axioms SharpLawExactWorthNodeDecision.part_uStar
+#print axioms SharpLawExactWorthNodeDecision.part_abs
+#print axioms SharpLawExactWorthNodeDecision.part_le_star
+#print axioms SharpLawExactWorthNodeDecision.integral_of_zero_outside
+#print axioms SharpLawExactWorthNodeDecision.integral_uStar_sub
+#print axioms SharpLawExactWorthNodeDecision.starGain
+#print axioms SharpLawExactWorthNodeDecision.continuous_part_of_pos
+#print axioms SharpLawExactWorthNodeDecision.continuous_starGain
+#print axioms SharpLawExactWorthNodeDecision.integral_starGain
+
+-- FinalBound.lean
+#print axioms SharpLawExactWorthNodeDecision.continuous_width
+#print axioms SharpLawExactWorthNodeDecision.intervalIntegrable_dens
+#print axioms SharpLawExactWorthNodeDecision.integral_null
+#print axioms SharpLawExactWorthNodeDecision.continuous_part
+#print axioms SharpLawExactWorthNodeDecision.dens_abs_ge
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.continuous_diff
+#print axioms SharpLawExactWorthNodeDecision.weight
+#print axioms SharpLawExactWorthNodeDecision.weight_pos
+#print axioms SharpLawExactWorthNodeDecision.weight_le_one
+#print axioms SharpLawExactWorthNodeDecision.weight_anti
+#print axioms SharpLawExactWorthNodeDecision.continuous_weight
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.part_diff_le
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.middle_le
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.tail_point
+#print axioms SharpLawExactWorthNodeDecision.IsLaw.energy_diff_le
+
+-- Labels.lean
+#print axioms SharpLawExactWorthNodeDecision.Harmonic.bitMean_final
+#print axioms SharpLawExactWorthNodeDecision.Harmonic.bitMean_final_sq
+#print axioms SharpLawExactWorthNodeDecision.bitMean_bitSum_mul_final
+#print axioms SharpLawExactWorthNodeDecision.exists_labels
+#print axioms SharpLawExactWorthNodeDecision.explainedVar_nonneg
+
+-- Upper.lean
+#print axioms SharpLawExactWorthNodeDecision.finalPot
+#print axioms SharpLawExactWorthNodeDecision.distSq
+#print axioms SharpLawExactWorthNodeDecision.sum_gain_le
+#print axioms SharpLawExactWorthNodeDecision.aStar
+#print axioms SharpLawExactWorthNodeDecision.aStar_pos
+#print axioms SharpLawExactWorthNodeDecision.aStar_sq
+#print axioms SharpLawExactWorthNodeDecision.aStar_cube
+#print axioms SharpLawExactWorthNodeDecision.sq_le_cube
+#print axioms SharpLawExactWorthNodeDecision.lossRate
+#print axioms SharpLawExactWorthNodeDecision.lossRate_pos
+#print axioms SharpLawExactWorthNodeDecision.flow_le
+#print axioms SharpLawExactWorthNodeDecision.exchangeScale_eq
+#print axioms SharpLawExactWorthNodeDecision.sqrt_explainedVar_le
+#print axioms SharpLawExactWorthNodeDecision.distSq_nonneg
+
+-- Limits.lean
+#print axioms SharpLawExactWorthNodeDecision.cStar_pos
+#print axioms SharpLawExactWorthNodeDecision.cStar_pow
+#print axioms SharpLawExactWorthNodeDecision.cStar_eq
+#print axioms SharpLawExactWorthNodeDecision.cStar_bounds
+#print axioms SharpLawExactWorthNodeDecision.kappa_bounds
+#print axioms SharpLawExactWorthNodeDecision.signSum_one
+#print axioms SharpLawExactWorthNodeDecision.exchangeScale_half
+
+-- UniformLaw.lean
+#print axioms SharpLawExactWorthNodeDecision.hat
+#print axioms SharpLawExactWorthNodeDecision.hat_nonneg
+#print axioms SharpLawExactWorthNodeDecision.hat_eq_zero
+#print axioms SharpLawExactWorthNodeDecision.sum_hat
+#print axioms SharpLawExactWorthNodeDecision.exists_hat_approx
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_mono
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_const
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_add
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_mul
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_sum
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_sq
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_abs
+#print axioms SharpLawExactWorthNodeDecision.uStar_sub_le
+
+-- Uniform.lean
+#print axioms SharpLawExactWorthNodeDecision.stdPot
+#print axioms SharpLawExactWorthNodeDecision.stdPot_sub_le
+#print axioms SharpLawExactWorthNodeDecision.continuous_stdPot
+#print axioms SharpLawExactWorthNodeDecision.abs_sub_lt_of_distSq
+#print axioms SharpLawExactWorthNodeDecision.eventually_explainedVar_pos
+#print axioms SharpLawExactWorthNodeDecision.tendsto_distSq
+#print axioms SharpLawExactWorthNodeDecision.tendsto_stdPot
+#print axioms SharpLawExactWorthNodeDecision.tendsto_uniform
+
+-- RareOnes.lean
+#print axioms SharpLawExactWorthNodeDecision.explainedVar_le_size
+#print axioms SharpLawExactWorthNodeDecision.realised_first_one
+#print axioms SharpLawExactWorthNodeDecision.one_sub_pow_ge
+
+-- Weights.lean
+#print axioms SharpLawExactWorthNodeDecision.bitMean_mul_sq_le
+#print axioms SharpLawExactWorthNodeDecision.signBit
+#print axioms SharpLawExactWorthNodeDecision.signBit_eq
+#print axioms SharpLawExactWorthNodeDecision.bitMean_signBit_mul
+#print axioms SharpLawExactWorthNodeDecision.bitMean_signSum
+#print axioms SharpLawExactWorthNodeDecision.bitMean_signSum_sq
+#print axioms SharpLawExactWorthNodeDecision.sum_mul_corr
+#print axioms SharpLawExactWorthNodeDecision.sum_abs_corr_le
+#print axioms SharpLawExactWorthNodeDecision.linearWorth_nonneg
+#print axioms SharpLawExactWorthNodeDecision.exists_threshold
+#print axioms SharpLawExactWorthNodeDecision.sum_le_of_threshold
+#print axioms SharpLawExactWorthNodeDecision.split_sq_le
+
+-- Remarks.lean
+#print axioms SharpLawExactWorthNodeDecision.Harmonic.bitVar_final
+#print axioms SharpLawExactWorthNodeDecision.lemma_one
+#print axioms SharpLawExactWorthNodeDecision.lemma_one_eq
+#print axioms SharpLawExactWorthNodeDecision.proposition_six
+#print axioms SharpLawExactWorthNodeDecision.one_sub_pow_ge_quadratic
+#print axioms SharpLawExactWorthNodeDecision.equal_weights_ratio
+
+-- Sanity.lean
+#print axioms SharpLawExactWorthNodeDecision.Edge_test
+#print axioms SharpLawExactWorthNodeDecision.Edge_test_not
+#print axioms SharpLawExactWorthNodeDecision.DecisionGraph_test
+#print axioms SharpLawExactWorthNodeDecision.DecisionGraph_test_not
+#print axioms SharpLawExactWorthNodeDecision.step_test
+#print axioms SharpLawExactWorthNodeDecision.step_test_ne
+#print axioms SharpLawExactWorthNodeDecision.final_test
+#print axioms SharpLawExactWorthNodeDecision.final_test_ne
+#print axioms SharpLawExactWorthNodeDecision.bitProb_test
+#print axioms SharpLawExactWorthNodeDecision.bitProb_test_ne
+#print axioms SharpLawExactWorthNodeDecision.bitMean_test
+#print axioms SharpLawExactWorthNodeDecision.bitMean_test_ne
+#print axioms SharpLawExactWorthNodeDecision.bitVar_test
+#print axioms SharpLawExactWorthNodeDecision.bitVar_test_ne
+#print axioms SharpLawExactWorthNodeDecision.prediction_test
+#print axioms SharpLawExactWorthNodeDecision.prediction_test_ne
+#print axioms SharpLawExactWorthNodeDecision.explainedVar_test
+#print axioms SharpLawExactWorthNodeDecision.explainedVar_noTest
+#print axioms SharpLawExactWorthNodeDecision.explainedVar_test_ne
+#print axioms SharpLawExactWorthNodeDecision.optEV_test
+#print axioms SharpLawExactWorthNodeDecision.optEV_test_ne
+#print axioms SharpLawExactWorthNodeDecision.bitSum_test
+#print axioms SharpLawExactWorthNodeDecision.bitSum_test_ne
+#print axioms SharpLawExactWorthNodeDecision.signSum_test
+#print axioms SharpLawExactWorthNodeDecision.signSum_test_ne
+#print axioms SharpLawExactWorthNodeDecision.linearWorth_test
+#print axioms SharpLawExactWorthNodeDecision.linearWorth_test_ne
+#print axioms SharpLawExactWorthNodeDecision.kappa_test
+#print axioms SharpLawExactWorthNodeDecision.kappa_test_ne
+#print axioms SharpLawExactWorthNodeDecision.cStar_test
+#print axioms SharpLawExactWorthNodeDecision.cStar_test_ne
+#print axioms SharpLawExactWorthNodeDecision.exchangeScale_test
+#print axioms SharpLawExactWorthNodeDecision.exchangeScale_test_ne
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_test
+#print axioms SharpLawExactWorthNodeDecision.uniformMean_test_ne
+#print axioms SharpLawExactWorthNodeDecision.upper_bound_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.lower_bound_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.exchange_rate_limit_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.fair_sign_limit_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.near_optimal_sequence_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.rare_ones_bounds_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.rare_ones_limit_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.arbitrary_weights_bound_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.arbitrary_weights_constant_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.path_ends_at_sink_nonvacuous
+#print axioms SharpLawExactWorthNodeDecision.optimum_attained_nonvacuous

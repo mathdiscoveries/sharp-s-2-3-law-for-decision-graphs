@@ -1,0 +1,254 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The asymptotic worth of a decision graph on sums of independent bits"
+  description: "Unconditional Lean 4 proofs of 12 of 12 compared theorems (0 sorry in the proved library and solution, 0 native_decide). A decision graph is a decision tree whose branches may merge; each node tests one bit, and no path tests a bit twice. Let f = w∑(X_i - p) for n independent bits with Pr(X_i = 1) = p, 0<p<1, w>0, and let OPT(S) be the largest variance of E[f | sink] over graphs with at most S test nodes. Put s = √(p(1 - p)), g = w²s², κ = 4/3^(5/3). For fixed p and n≥S, OPT(S)/(g(S/s)^(2/3)) tends to κ as S→∞. The upper bound is uniform in n, p and w as Ss²→∞. For fair signs of weight 1 and n≥S, OPT(S)/S^(2/3) tends to (256/243)^(1/3). Along graphs with at most S test nodes, if Var(E[f | sink])/(g(S/s)^(2/3))→κ and Ss²→∞, the standardized prediction converges in law to the uniform distribution on [-√3, √3]. Also proved: bounds for p≤1/2, n≥S≥1, and for fair signs with positive nonincreasing weights and large S. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sharp-s-2-3-law-for-decision-graphs"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.CC", "math.PR", "stat.ML"]
+  msc2020: ["68Q17", "60G42", "62G08"]
+
+sources:
+  - title: "The asymptotic worth of a decision graph on sums of independent bits"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25689715"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25689715"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The informal statement and proof, reproduced in sources/target.md and sources/proof.md. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sharp-s-2-3-law-for-decision-graphs."
+  - title: "Tight Space Complexity of the Coin Problem"
+    authors:
+      - "Mark Braverman"
+      - "Sumegha Garg"
+      - "Or Zamir"
+    id: "https://eccc.weizmann.ac.il/report/2021/083"
+    type: paper
+    location: "FOCS 2021, pages 1068-1079, and its ECCC version; Theorem 5.2, Lemma 5.16 and Remark 4.6, numbered as in the copy at https://par.nsf.gov/servlets/purl/10332140"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The size of ordered read-once programs with two final states that solve the coin problem is of order β^(-3) for the bias β, with unspecified constants. The proof uses a game of splitting and merging masses. The places read do not treat explained variance."
+  - title: "The Coin Problem with Applications to Data Streams"
+    authors:
+      - "Mark Braverman"
+      - "Sumegha Garg"
+      - "David P. Woodruff"
+    id: "https://doi.org/10.1109/FOCS46700.2020.00038"
+    type: paper
+    location: "FOCS 2020, pages 318-329; Theorem 13, numbered as in the copy at https://par.nsf.gov/servlets/purl/10249161"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "For algorithms that read fair bits in order, bounds the variance of the number of ones that the last memory state explains by the information the states hold. The constants are unspecified, and test nodes are not counted."
+  - title: "New PRGs for Unbounded-Width/Adaptive-Order Read-Once Branching Programs"
+    authors:
+      - "Lijie Chen"
+      - "Xin Lyu"
+      - "Avishay Tal"
+      - "Hongxun Wu"
+    id: "https://doi.org/10.4230/LIPIcs.ICALP.2023.39"
+    type: paper
+    location: "ICALP 2023, Leibniz International Proceedings in Informatics (LIPIcs) 261, 39:1-39:20; Corollary 21"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bounds the sum of the absolute Fourier coefficients of a given level for adaptive read-once branching programs of bounded width with Boolean output."
+  - title: "Learning Monotonic Linear Functions"
+    authors:
+      - "Adam Kalai"
+    id: "https://doi.org/10.1007/978-3-540-27819-1_34"
+    type: paper
+    location: "Learning Theory (COLT 2004), Lecture Notes in Computer Science, pages 487-501; Theorem 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Upper bounds for the size of regression graphs that reach a given squared error on monotone Lipschitz functions of additive functions. The theorem states no lower bound for graphs and no sharp constant."
+  - title: "Fourier Growth of Regular Branching Programs"
+    authors:
+      - "Chin Ho Lee"
+      - "Edward Pyne"
+      - "Salil Vadhan"
+    id: "https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2022.2"
+    type: paper
+    location: "APPROX/RANDOM 2022, Leibniz International Proceedings in Informatics (LIPIcs) 245, 2:1-2:21; Theorem 6"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bounds the sum of the absolute Fourier coefficients of a given level for regular read-once branching programs with Boolean output."
+  - title: "Two Sides of the Coin Problem"
+    authors:
+      - "Gil Cohen"
+      - "Anat Ganor"
+      - "Ran Raz"
+    id: "https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2014.618"
+    type: paper
+    location: "APPROX/RANDOM 2014, Leibniz International Proceedings in Informatics (LIPIcs) 28, pages 618-629"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Concerns read-once branching programs of bounded width that distinguish biased from fair bits."
+  - title: "The Coin Problem, and Pseudorandomness for Branching Programs"
+    authors:
+      - "Joshua Brody"
+      - "Elad Verbin"
+    id: "https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf"
+    type: paper
+    location: "FOCS 2010, full version"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies the coin problem for read-once branching programs of bounded width."
+  - title: "Tree in Tree: from Decision Trees to Decision Graphs"
+    authors:
+      - "Bingzhao Zhu"
+      - "Mahsa Shoaran"
+    id: "https://arxiv.org/abs/2110.00392"
+    type: paper
+    location: "arXiv:2110.00392"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A learning method that grows decision graphs for classification. The opening page, which was read, states no asymptotic law for explained variance."
+  - title: "A cautionary tale on fitting decision trees to data from additive models: generalization lower bounds"
+    authors:
+      - "Yan Shuo Tan"
+      - "Abhineet Agarwal"
+      - "Bin Yu"
+    id: "https://arxiv.org/abs/2110.09626"
+    type: paper
+    location: "arXiv:2110.09626"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Lower bounds for the squared error of decision trees, without merging, on sparse additive models."
+  - title: "Maximum Overhang"
+    authors:
+      - "Mike Paterson"
+      - "Yuval Peres"
+      - "Mikkel Thorup"
+      - "Peter Winkler"
+      - "Uri Zwick"
+    id: "https://doi.org/10.4169/000298909X474855"
+    type: paper
+    location: "American Mathematical Monthly 116 (2009); Lemma 4.4, numbered as in arXiv:0707.0093v1"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Also arXiv:0707.0093. The companion paper describes a decision graph by moves of mass, as this work does for stacks of blocks, and a remark of the paper (a bound for every S, not a compared theorem) applies its spread inequality, Lemma 4.4."
+  - title: "Optimal Control for Diffusions on Graphs"
+    authors:
+      - "Laura Florescu"
+      - "Yuval Peres"
+      - "Miklós Z. Rácz"
+    id: "https://doi.org/10.1137/17M1125923"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Also arXiv:1703.09892. The number of moves that carry a given mass out of a ball in a graph. A move spreads some or all of the mass of a vertex equally over its neighbours."
+  - title: "Transition Score Leakage in Finite-State Binary Testing"
+    authors:
+      - "Lin Tao"
+    id: "https://hexagonmath.org/abs/2612.04629v1"
+    type: paper
+    location: "hexagon:2612.04629v1 (2026); Lemma 7.1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Lemma 7.1 concerns Markov transitions on an acyclic graph with at most N vertices, end vertices included. The law of the start does not depend on the parameter, the positive transition probabilities are differentiable at 0 with fixed support near 0, and their logarithmic derivatives at 0 have mean 0 and size at most D at every vertex that is not an end vertex. Then the derivative at 0 of the probability of a set of end vertices has size at most √2 D (N + 1)^(1/3). The proof uses splits and merges of mass. The lemma states no sharp constant for explained variance."
+  - title: "Coin Theorems and the Fourier Expansion"
+    authors:
+      - "Rohit Agrawal"
+    id: "https://arxiv.org/abs/1906.03743"
+    type: paper
+    location: "Chicago Journal of Theoretical Computer Science 2020, Article 04"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proposition 2.1: for a function of n signs with values ±1 and |ε| ≤ 1/√n, its mean under independent signs of mean ε minus its mean under fair signs differs from ε times the sum of its first-level Fourier coefficients by at most nε²."
+  - title: "Binary Hypothesis Testing with Deterministic Finite-Memory Decision Rules"
+    authors:
+      - "Tomer Berg"
+      - "Or Ordentlich"
+      - "Ofer Shayevitz"
+    id: "https://arxiv.org/abs/2005.07445"
+    type: paper
+    location: "arXiv:2005.07445"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Hypothesis tests by time-invariant machines with S states."
+  - title: "Boosting Using Branching Programs"
+    authors:
+      - "Yishay Mansour"
+      - "David McAllester"
+    id: "https://doi.org/10.1006/jcss.2001.1796"
+    type: paper
+    location: "Journal of Computer and System Sciences 64 (2002), 103-112; Theorem 3.5"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Under a weak learning hypothesis an index that bounds the training error of greedily grown leveled branching programs is guaranteed to fall exponentially in the square root of the size. The theorem gives no constant for a fixed target."
+  - title: "Deterministic Finite-Memory Bias Estimation"
+    authors:
+      - "Tomer Berg"
+      - "Or Ordentlich"
+      - "Ofer Shayevitz"
+    id: "https://arxiv.org/abs/2206.09390"
+    type: paper
+    location: "arXiv:2206.09390"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Read only in abstract. Estimation of a bias by time-invariant machines with S states."
+
+related_formalizations: []
+
+status:
+  scope: "All 12 theorems of comparator.json are proved without extra hypotheses: no cited result is assumed. The proofs are in SharpLawExactWorthNodeDecision/ and use 0 sorry, 0 native_decide and only the axioms propext, Classical.choice and Quot.sound; SharpLawExactWorthNodeDecision/Verify.lean queries the axioms of 394 explicitly listed declarations, which are 328 theorems and 66 definitions, structures and inductive types. Challenge.lean states the 12 theorems with 12 intentional sorry placeholders. SharpLawExactWorthNodeDecision/Sanity.lean has a witness for each compared theorem that takes variables or hypotheses (10 of the 12), one more witness for the hypotheses of near_optimal_uniform, and at least one holding and one failing test for each definition and structure of Defs.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Lean 4.35.0 and Mathlib v4.35.0, built on a cloud machine."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build machine"
+      prompting_notes: "The statements were written first and the proofs after them. Prompts and session logs are not in this archive."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Inputs are functions from Fin n to Bool, and expectations are finite sums over all inputs. The case n = 0 is allowed where the text has n ≥ 1. OPT(S) is defined as a supremum of real numbers, and optimum_attained shows that it is a maximum. Convergence in law is stated with bounded continuous test functions. The Lean proof of the upper bound, of the uniform limit law and of the lower bound takes other routes than the written proof; sources/lean-proof.md describes them."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "The Lean kernel checks the proofs. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SharpLawExactWorthNodeDecision"
+  theorems:
+    - name: "sharp_exchange_law"
+      informal: "(1) 0.640999 < κ < 0.641, c* = 2^(2/3) κ and 1.017523 < c* < 1.017524. (2) For fair signs of weight 1 and any n(S) ≥ S, OPT(S)/S^(2/3) tends to c* as S → ∞. (3) For fixed 0 < p < 1, any n(S) ≥ S and any weights w(S) > 0, OPT(S)/(g (S/s)^(2/3)) tends to κ as S → ∞. (4) The statement of upper_bound. (5) The statement of lower_bound. (6) The convergence in near_optimal_uniform."
+    - name: "upper_bound"
+      informal: "For every δ > 0 there is M such that OPT(S) ≤ (1 + δ) κ g (S/s)^(2/3) for all n, all 0 < p < 1, all w > 0 and all S ≥ 1 with S p(1 - p) ≥ M."
+    - name: "lower_bound"
+      informal: "For all 0 < p < 1 and δ > 0 there is S_0 such that OPT(S) ≥ (1 - δ) κ g (S/s)^(2/3) for all S ≥ S_0, all n ≥ S and all w > 0."
+    - name: "exchange_rate_limit"
+      informal: "Let 0 < p < 1 be fixed, and let n(S) ≥ S and w(S) > 0 be any functions of S. Then OPT(S)/(g (S/s)^(2/3)) tends to κ as S → ∞."
+    - name: "fair_sign_limit"
+      informal: "For fair signs of weight 1 and any n(S) ≥ S, OPT(S)/S^(2/3) tends to c* as S → ∞. Moreover c* = 2^(2/3) κ and 1.017523 < c* < 1.017524."
+    - name: "near_optimal_uniform"
+      informal: "Let G_k be decision graphs with at most S_k internal nodes for parameters n_k, 0 < p_k < 1, w_k > 0, with S_k p_k(1 - p_k) → ∞ and EV(G_k)/(g_k (S_k/s_k)^(2/3)) → κ. Then E[f | sink]/√EV(G_k) converges in law to the uniform distribution on [-√3, √3]. For every fixed 0 < p < 1 such graphs exist with w = 1 and n = S."
+    - name: "rare_ones_bounds"
+      informal: "Let 0 < p ≤ 1/2, w > 0 and n ≥ S ≥ 1. Then g (1 - (1 - p)^S)/p ≤ OPT(S) ≤ g S."
+    - name: "rare_ones_limit"
+      informal: "Along every sequence of parameters with 0 < p_k ≤ 1/2, w_k > 0, n_k ≥ S_k ≥ 1 and S_k p_k → 0, OPT(S_k)/(g_k S_k) tends to 1."
+    - name: "arbitrary_weights_bound"
+      informal: "For every δ > 0 there is S_1 such that for all S ≥ S_1, all n and all weights w_1 ≥ … ≥ w_n > 0, OPT(w, S) ≤ (1 + c* + δ) LIN(w, ⌈S^(2/3)⌉) for f = ∑ w_i ξ_i with fair signs ξ_i."
+    - name: "arbitrary_weights_constant"
+      informal: "The statement of arbitrary_weights_bound is false if 1 + c* is replaced by a constant C < c*."
+    - name: "path_ends_at_sink"
+      informal: "In every decision graph every input ends at a sink."
+    - name: "optimum_attained"
+      informal: "For every function f of the n bits, every real p and every S, the supremum in the definition of OPT(S) is attained by a decision graph with at most S internal nodes."
