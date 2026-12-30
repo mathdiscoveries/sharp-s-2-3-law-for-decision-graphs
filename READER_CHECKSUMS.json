@@ -1,20 +1,20 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CITATION.cff",
-      "source_sha256": "de086b866835f4537cde278588a86285c5439d08a93a2740dbfcef7e2fb6888c",
+      "source_sha256": "23f3a9c1976221686afe44e9978a7fc4d5bf09ed2684a76fd49147b2cfaf640b",
       "source_lines": 10,
-      "reader_sha256": "fbcd3173709105909dca090b729c0005c61954e9e2a66fbba9c059344468177a",
+      "reader_sha256": "a88a75b075268642325b07f4edd35acb23b7c04be5b911d655bc5a1a7bbb1c5b",
       "reader_lines": 11,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "312baa532658006469bb4fbece18cd54c17c62561b3a5b5c8133d5a991d26941",
+      "source_sha256": "5b3341604fb96e6afb9f3f97b9af9048f952e24d267cbd7b0c5213ff008ba99a",
       "source_lines": 111,
-      "reader_sha256": "a6a3cd7da3615861104323f3f7257dec2b63ae665338be90809b8625e3b40ec7",
+      "reader_sha256": "6ae80bc386244f778e39b58803b63dca0c05b27975bb51ea246233c3eebb3258",
       "reader_lines": 113,
       "summary": "reader checksum note added"
     },
@@ -44,9 +44,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "015fbf1be569e75d55d485dd69099fa399a5250614686198fa70bc17cbc82936",
+      "source_sha256": "9414bb476deb56b93556a5033a19c8cba6efcada882fdf17c8fcc98c67479dbb",
       "source_lines": 255,
-      "reader_sha256": "6efa7bd56021f587354d3e412ca19f33cd4e2e3269d71f4f22b3b70bbace2162",
+      "reader_sha256": "7ddf88110e0495b52298eef3b8d39f1ebe27d8fa4acd464ad3431b09b506e431",
       "reader_lines": 254,
       "summary": "standalone reader metadata export"
     },
@@ -70,7 +70,7 @@
       "path": "sources/proof.md",
       "source_sha256": "7be2c07ed9abc6aea09b7fde217a039b31cfe32b9a10df608218c0404c116134",
       "source_lines": 331,
-      "reader_sha256": "d8dba5db6e490c287e0fd08c2d85f7c4464bc9e7fd2d38f9ada0bb28a2b0cde4",
+      "reader_sha256": "2df02bb65bcbf02e1704082b77e1e248538575c92ea037152ef5f56a9cecafbb",
       "reader_lines": 333,
       "summary": "standalone reader metadata export"
     }

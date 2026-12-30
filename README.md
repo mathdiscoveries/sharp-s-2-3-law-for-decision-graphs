@@ -1,4 +1,4 @@
-# The asymptotic worth of a decision graph on sums of independent bits
+# Sharp S^(2/3) law for decision graphs
 
 Lean 4 (`v4.35.0`) and Mathlib (`v4.35.0`) formalization. All 12 theorems compared in
 `comparator.json` are proved in the library `SharpLawExactWorthNodeDecision`, with 0 `sorry`, 0 `native_decide` and no
@@ -110,4 +110,4 @@ The works below are related.
 - Yishay Mansour and David McAllester, *Boosting Using Branching Programs* (2002), [doi:10.1006/jcss.2001.1796](https://doi.org/10.1006/jcss.2001.1796). Under a weak learning hypothesis an index that bounds the training error of greedily grown leveled branching programs is guaranteed to fall exponentially in the square root of the size (Theorem 3.5). The theorem gives no constant for a fixed target.
 - Tomer Berg, Or Ordentlich and Ofer Shayevitz, *Deterministic Finite-Memory Bias Estimation* (2022), [arXiv:2206.09390](https://arxiv.org/abs/2206.09390), read only in abstract. Estimation of a bias by time-invariant machines with S states.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.
