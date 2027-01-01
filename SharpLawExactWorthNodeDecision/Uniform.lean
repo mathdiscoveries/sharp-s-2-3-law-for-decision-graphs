@@ -11,7 +11,7 @@ public import SharpLawExactWorthNodeDecision.UniformLaw
 /-!
 # Near-optimal graphs have a uniform prediction
 
-Let `S_k p_k (1 - p_k)` tend to infinity. Along near-optimal graphs the loss term of `sqrt_explainedVar_le` forces the potential of the standardized prediction to
+Let `0 < p_k < 1` and `w_k > 0`, and let `S_k p_k (1 - p_k)` tend to infinity. Near-optimal graphs are here decision graphs `G_k` with at most `S_k` internal nodes for which `EV(G_k) / (g_k (S_k/s_k)^(2/3))` tends to `κ`. Along them the loss term of `sqrt_explainedVar_le` forces the potential of the standardized prediction to
 converge to `uStar` (`tendsto_stdPot`). With `exists_hat_approx` this gives `near_optimal_uniform`.
 -/
 

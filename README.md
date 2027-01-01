@@ -78,8 +78,10 @@ not find the theorems of this package.
 `sources/litsearch-later.md` stands as it was written. Five points in it need a correction.
 
 - The claim at its head leaves out conditions. The law with the constant 4/3^(5/3) holds for each fixed 0 < p < 1 as S
-  tends to infinity, with n ≥ S. The uniform law is a limit in law. It is the limit of the standardized predictions along
-  sequences with S_k p_k(1 - p_k) tending to infinity whose explained variance is asymptotically optimal.
+  tends to infinity, with n ≥ S. The uniform law is a limit in law of the standardized predictions E[f | sink]/√EV(G_k).
+  It is for decision graphs G_k with at most S_k internal nodes, 0 < p_k < 1 and w_k > 0, along sequences with
+  S_k p_k(1 - p_k) → ∞ and EV(G_k)/(g_k (S_k/s_k)^(2/3)) → κ. It is not enough that each graph is optimal. If n = 1 and
+  the bit is fair, the graph that tests this bit is optimal for every S ≥ 1, and its prediction has only two values.
 - Candidate C9 (Tan, Agarwal and Yu, arXiv:2110.09626) is marked `core`. The CORE searches did not return it. It comes
   from the web search of December 25, candidate C6 in `sources/litsearch.md`.
 - Candidate C10 (Zhu and Shoaran, arXiv:2110.00392) is marked `core`. The CORE searches did not return it. It comes from
@@ -90,14 +92,25 @@ not find the theorems of this package.
   moves transport mass maximum overhang". It reported 24 works and returned 10. One of the 10 is related, the paper of
   Florescu, Peres and Rácz listed below.
 
-The rows of `sources/litsearch.md` stand as they were written. Six points in it need a correction.
+The rows of `sources/litsearch.md` stand as they were written. Nine points in it need a correction.
 
+- Restatement A, "Function & normalization", writes the explained variance as a sum over the sinks u that has the factor
+  μ_p(A_u)^(-1), where μ_p(A_u) is the probability of the sink. The formula is for 0 < p < 1. Then every sink of a
+  decision graph has positive probability, because every vertex can be reached from the root and no path tests a bit
+  twice. For p = 0 or p = 1 a graph with one test already has a sink of probability 0 if its two edges lead to different
+  sinks, and the factor is not defined.
 - Restatement A, item 1 ends with "For fair signs (p = 1/2, unit weights), OPT(S)/S^(2/3) → c* = (256/243)^(1/3)". This
   sentence leaves out a condition. The limit is for S → ∞ with n(S) ≥ S. For a fixed n the explained variance is at most n,
   so the ratio tends to 0.
-- Restatement B leaves out three conditions. The two-sided law is for each fixed p. The uniform limit law is for graphs
-  with S_k p_k(1 - p_k) → ∞ whose explained variance, divided by g_k (S_k/s_k)^(2/3), tends to κ. The limit for Sp → 0
-  needs n ≥ S ≥ 1.
+- Restatement A, item 3 begins with "For p ≤ 1/2 and n ≥ S ≥ 1". This leaves out 0 < p and w > 0. The bounds are for
+  0 < p ≤ 1/2, w > 0 and n ≥ S ≥ 1, since the lower bound divides by p. The limit of OPT(S)/(g S) is along sequences of
+  parameters with these conditions and S p → 0, since the ratio divides by g S and g = w² p(1 - p).
+- Restatement A, "Search executed", says of ten results of Google Scholar that none of them "proves or implies" the law or
+  the uniform limit. Three of the ten are candidates in that file: C1, C2 and C4. For the other seven the file records no
+  reading, only that the search returned them.
+- Restatement B leaves out conditions. The two-sided law is for each fixed p. The uniform limit law is for graphs
+  with at most S_k internal nodes and S_k p_k(1 - p_k) → ∞ whose explained variance, divided by g_k (S_k/s_k)^(2/3), tends
+  to κ. The limit for Sp → 0 needs 0 < p ≤ 1/2, w > 0 and n ≥ S ≥ 1.
 - Candidate C2 gives the level-one bound of Lee, Pyne and Vadhan as Theorem 6. The form with the factor Pr[B = 0] is
   their Lemma 18. Theorem 6 is the bound for every level.
 - Candidate C4 says that the lower bound of Brody and Verbin was "retracted in favor of Steinberger CCC 2013". Their notice
@@ -106,8 +119,18 @@ The rows of `sources/litsearch.md` stand as they were written. Six points in it 
   Theorem 5.3 treats additive Boolean models with independent Bernoulli covariates. The difference from this package is
   another one. Their bounds are for the error of trees without merging, and the theorems here give the sharp law for graphs
   with merging.
-- Candidates C5 and C6 were read in abstract for that log. What these rows say that the works do not contain is not shown
-  by an abstract.
+- Candidates C3, C5 and C6 were read in abstract for that log, and the row of C4 names only the abstract and Section 1.
+  What these rows say that the works do not contain is not shown by such a reading.
+
+One more correction concerns both files. Under "Not searched", each has an entry on the ECCC server and the report of
+Braverman, Garg and Zamir. `sources/litsearch.md` says that the report was "obtained and read in full", and
+`sources/litsearch-later.md` says that it "was read in the NSF public-access copy instead". These are two readings of the
+same copy.
+
+- The reading of December 25, 2026 is recorded as a full one. Row C1 of `sources/litsearch.md` names Theorems 1.2, 5.2
+  and 5.5 and Lemma 5.16. This package has no further record of what was read then.
+- The reading of December 26, 2026, for the paper, was not a full one. The copy was opened, and Theorem 5.2, Lemma 5.16
+  and Remark 4.6 were read. The description of the work in the list below rests on these places.
 
 Six of the works below are in neither list of candidates: Braverman, Garg and Woodruff, Kalai, Chen, Lyu, Tal and Wu,
 Lin Tao, Agrawal, and the work of Berg, Ordentlich and Shayevitz on hypothesis testing. Three of them were among the

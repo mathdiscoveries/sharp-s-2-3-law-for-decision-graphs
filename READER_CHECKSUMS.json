@@ -12,10 +12,10 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "35d70a2b20b2e9ed9e9044c467b0960d3beace6a3f833a3258d2c39d5c35afd0",
-      "source_lines": 136,
-      "reader_sha256": "d56c5402df63b8aa5b5980f1c67e134785bd2bac4f86ab2fb62c9da77e47a91d",
-      "reader_lines": 138,
+      "source_sha256": "4075a88e53fd8458dfdc47c9b6580239d899389085c8bb6e0c04032becfd8e37",
+      "source_lines": 159,
+      "reader_sha256": "64871b8c9cb85d204d5bbe33a94d0c4ea3cbf5ea6b0a6463e90091713e1260dc",
+      "reader_lines": 161,
       "summary": "reader checksum note added"
     },
     {
@@ -218,6 +218,53 @@
       ]
     },
     {
+      "path": "SharpLawExactWorthNodeDecision/Uniform.lean",
+      "source_sha256": "86d1e5b8b9be3188a1dd3bf7017c141a31b0fb7981e7c1a79f76f89ef1a44c4d",
+      "source_lines": 227,
+      "reader_sha256": "86d1e5b8b9be3188a1dd3bf7017c141a31b0fb7981e7c1a79f76f89ef1a44c4d",
+      "reader_lines": 227,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "692da35039f41affea030c492fecd8576dc2b35c6a1c170ba1924396cd76869f",
+      "dossier_code_sha256": "0a836cf1120dd67826635452cfe8e0fb349f5122f25be496797b0194f3d244e2",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "SharpLawExactWorthNodeDecision/fidelity-packet-record.json",
       "source_sha256": "af3468a63ae5d00caac0b120311c20a5f56628fc923b1c9d96fe79794c43733c",
       "source_lines": 193,
@@ -229,15 +276,15 @@
       "path": "SharpLawExactWorthNodeDecision/fidelity.json",
       "source_sha256": "93283936dd4c98214b3ea116148340194fb8187c2c506fbadafb76f89cf09c78",
       "source_lines": 524,
-      "reader_sha256": "c47ea61d19a5d63e5bfd52b144c14908fdd38ead7e89ff4a263dba525e69fce7",
+      "reader_sha256": "09b52d7f2f6a1986ef8ca50cbaacf529fe251e6c1e974a5d070046b26cf61d42",
       "reader_lines": 507,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SharpLawExactWorthNodeDecision/receipt.json",
-      "source_sha256": "ac4b330800608ebacbf34ebbbf08d2961c272968ed7d8ed019e5bea228340fe1",
-      "source_lines": 3868,
-      "reader_sha256": "f36479c6a57be900bf1e64ee30537ae5c19317ed94d65b72147f8603eeee80d9",
+      "source_sha256": "e2516a3f7ecb57e4edcf33aa9fe9ed39c020d165a4c98fb406650410320f098f",
+      "source_lines": 3867,
+      "reader_sha256": "dba36383ee24ed77c84aef3ce1315943d10f993259cba1759f69cc55b68cb730",
       "reader_lines": 3444,
       "summary": "standalone reader metadata export"
     },

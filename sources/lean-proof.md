@@ -33,7 +33,7 @@ where c' > 0 depends only on T₀ and K only on δ and T₀. Theorem 1(a) and Pr
 
 ### Theorem 2 (`UniformLaw.lean`, `Uniform.lean`)
 
-For near-optimal graphs with S_k s_k² → ∞, `flow_le` forces the integral of (u_k − u*)² over [−T, T] to tend to 0 for every fixed T ≥ 0 (`tendsto_distSq`). The functions u_k and u* have Lipschitz constant 1, so u_k(x) = E|L_k − x| tends to u*(x) for every x (`tendsto_stdPot`). For every ε > 0 a bounded continuous function is within ε(1 + y²) of a finite linear combination of functions y ↦ |b − y| (`exists_hat_approx`). The uniform law has the second moment 1, and so has L_k for all large k, when the explained variance is positive. This gives the convergence in law. Quantile functions and subsequences are not used.
+Take decision graphs G_k with at most S_k internal nodes, 0 < p_k < 1, w_k > 0, S_k s_k² → ∞ and EV(G_k)/(g_k (S_k/s_k)^{2/3}) → κ. Then `flow_le` forces the integral of (u_k − u*)² over [−T, T] to tend to 0 for every fixed T ≥ 0 (`tendsto_distSq`). The functions u_k and u* have Lipschitz constant 1, so u_k(x) = E|L_k − x| tends to u*(x) for every x (`tendsto_stdPot`). For every ε > 0 a bounded continuous function is within ε(1 + y²) of a finite linear combination of functions y ↦ |b − y| (`exists_hat_approx`). The uniform law has the second moment 1, and so has L_k for all large k, when the explained variance is positive. This gives the convergence in law. Quantile functions and subsequences are not used.
 
 ### The lower bound (`Plays.lean`, `Sweeps.lean`, `RoundCost.lean`, `Parameters.lean`, `Rounds.lean`, `Lower.lean`)
 
