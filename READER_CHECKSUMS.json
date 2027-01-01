@@ -36,7 +36,7 @@
     },
     {
       "path": "SharpLawExactWorthNodeDecision/receipt.json",
-      "source_sha256": "757bfde0dea200d82856b8c8516af49e38a329047d41a51b992c4d0915212add",
+      "source_sha256": "fdee9bab39b53a238e9b7911d6f111797c601079fc78e2caf2e72fa156d2d7b3",
       "source_lines": 3854,
       "reader_sha256": "a668e43ca082a623cef151e3c01010f3167e3964458767241aaeaf352c6a39ec",
       "reader_lines": 3444,
@@ -68,9 +68,9 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "3d3c5497174dbfbaf1f0bd28fdc52971e607f92839a4bf63ddd34a36571b528d",
+      "source_sha256": "e365fae902c0c426df00a6f61bbcbea027ec500ebeb51f537571593372c75d39",
       "source_lines": 331,
-      "reader_sha256": "20d6e3e7b80c99153e7017df257910f85c1f28a8abef17e1f4b4beb98a40db83",
+      "reader_sha256": "5e2c8a66613bf882e8e4c84f2626d923c6ae6b31cb45b0ce9be7a59452dfe726",
       "reader_lines": 333,
       "summary": "standalone reader metadata export"
     }
