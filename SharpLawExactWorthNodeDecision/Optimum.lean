@@ -13,9 +13,10 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 /-!
 # The maximum `optEV` and the exchange scale
 
-`optimum_attained` shows that the supremum `optEV p f S` is a maximum: the explained variance depends only on which inputs
-end at the same sink, so it takes finitely many values. The lemmas on `exchangeScale` are for `0 < p < 1`: its value in
-terms of the scale `J` of `exists_relaxed`, and the choice of a number `S` for which a given ratio is close to `κ`.
+`optimum_attained` shows that for every real `p` the supremum `optEV p f S` is a maximum: `explainedVar p G f` depends only
+on which inputs end at the same sink, so it takes finitely many values. The lemmas on `exchangeScale` are for `0 < p < 1`:
+its value in terms of the scale `J` of `exists_relaxed`, and the choice of a number `S` for which a given ratio is close to
+`κ`.
 -/
 
 @[expose] public section

@@ -95,11 +95,11 @@ def bitVar {n : ℕ} (p : ℝ) (h : (Fin n → Bool) → ℝ) : ℝ := bitMean p
 def prediction {n : ℕ} (p : ℝ) (G : DecisionGraph n) (f : (Fin n → Bool) → ℝ) (x : Fin n → Bool) : ℝ :=
   (∑ y with G.final y = G.final x, bitProb p y * f y) / ∑ y with G.final y = G.final x, bitProb p y
 
-/-- The explained variance `EV(G) = Var(E[f | sink])`. -/
+/-- For `0 < p < 1`, the explained variance `EV(G) = Var(E[f | sink])`. Other real `p` give the same formal sums. -/
 def explainedVar {n : ℕ} (p : ℝ) (G : DecisionGraph n) (f : (Fin n → Bool) → ℝ) : ℝ := bitVar p (prediction p G f)
 
-/-- `OPT(S)`: the largest explained variance of `f` over the decision graphs with at most `S` internal nodes. The supremum
-is a maximum by `optimum_attained`. -/
+/-- For `0 < p < 1`, `OPT(S)`: the largest explained variance of `f` over the decision graphs with at most `S` internal
+nodes. For every real `p` it is the maximum of `explainedVar p G f` (`optimum_attained`), a variance if `0 ≤ p ≤ 1`. -/
 def optEV {n : ℕ} (p : ℝ) (f : (Fin n → Bool) → ℝ) (S : ℕ) : ℝ :=
   sSup {v | ∃ G : DecisionGraph n, G.size ≤ S ∧ explainedVar p G f = v}
 

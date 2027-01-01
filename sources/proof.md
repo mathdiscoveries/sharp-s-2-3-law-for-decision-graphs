@@ -1,7 +1,5 @@
 # Proof
 
-> This package omits the external script described here.
-
 Notation of `target.md`; q = 1 - p. "Law" means a probability measure on R with finite support and mean 0, unless stated otherwise. Unreachable nodes are deleted.
 
 Outline. Section 1 turns the problem into a game of splitting masses on a line. Section 2 introduces a functional Psi of the current mass distribution; Section 3 bounds Psi by the variance, with the sharp constant; Section 4 shows that a node of mass P and jump D raises Psi by at least about s^2 (P|D|)^{3/2}; Section 5 concludes the upper bound. Section 6 constructs graphs that attain it. Sections 7 and 8 contain the remaining statements.
@@ -328,6 +326,6 @@ For the last remark take w_1 = ... = w_n = 1 and n >= S: LIN = ceil(S^{2/3}) and
 
 ## 9. Role of the computation
 
-No step of the proof relies on a computation. A separate external script, which this package does not include, checks the constants, tests Lemmas 1, 3, 4, 5, 8, 9 and 10 on concrete data (Lemmas 8 and 9 in exact rational arithmetic), and builds explicit fair-coin decision graphs whose explained variance it evaluates numerically, node by node.
+No step of the proof relies on a computation. An earlier test script, written together with this proof and not included in this package, checks the constants, tests Lemmas 1, 3, 4, 5, 8, 9 and 10 on concrete data (Lemmas 8 and 9 in exact rational arithmetic), and builds explicit fair-coin decision graphs whose explained variance it evaluates numerically, node by node. What this section says about tests and arithmetic is about that earlier script only. The paper has another program, in the folder `paper` of this package. The section "Computations" of `README.md` says what that one checks.
 
-For these graphs f is a sum of fair signs. For a node or sink v let P(v) be the probability of visiting v and Q(v) = E[f 1{v visited}]. The root has P = 1 and Q = 0. A node v sends P(v)/2 and Q(v)/2 + P(v)/2 along its edge for the sign +1, and P(v)/2 and Q(v)/2 - P(v)/2 along its edge for the sign -1, and the pairs arriving at a node or sink are added. As E f = 0, EV(G) is the sum of Q(v)^2/P(v) over the sinks v with P(v) > 0. In exact arithmetic this recurrence gives EV(G) exactly, as a rational number. The program carries it out in double precision floating point, so the values of EV(G) that it prints, and the bounds from Lemma 1 printed beside them, are numerical approximations subject to rounding errors.
+For these graphs f is a sum of fair signs. For a node or sink v let P(v) be the probability of visiting v and Q(v) = E[f 1{v visited}]. The root has P = 1 and Q = 0. A node v sends P(v)/2 and Q(v)/2 + P(v)/2 along its edge for the sign +1, and P(v)/2 and Q(v)/2 - P(v)/2 along its edge for the sign -1, and the pairs arriving at a node or sink are added. As E f = 0, EV(G) is the sum of Q(v)^2/P(v) over the sinks v with P(v) > 0. In exact arithmetic this recurrence gives EV(G) exactly, as a rational number. The earlier script carries it out in double precision floating point, so the values of EV(G) that it prints, and the bounds from Lemma 1 printed beside them, are numerical approximations subject to rounding errors.

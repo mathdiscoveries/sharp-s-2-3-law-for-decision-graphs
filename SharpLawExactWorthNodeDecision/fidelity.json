@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "stat-ml",
-  "sources_sha256": "470dca27dc3e535c4de888982aa5ff3854c753f0b977e4155fd2e1758166e97c",
+  "sources_sha256": "a73862b18747076f9688370987b5ca2122c5bd39c0a4667aae08f04631cf9224",
   "scope": {
     "axiom_reports": 394,
     "specification_definitions": 17,
@@ -502,5 +502,6 @@
       "kind": "nat_truncating_sub",
       "justification": "The threshold product uses the real difference 1−p. The natural S is converted to a real multiplier."
     }
-  ]
+  ],
+  "shipped_source_files": 30
 }

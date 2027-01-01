@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
       "path": "CITATION.cff",
@@ -12,17 +12,216 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "896f5f236d1a65560db39f381fcb567e9a1ce55094cdd223b1c7a569f4fb147c",
-      "source_lines": 132,
-      "reader_sha256": "547ee71a7bda449cd552a9ee7e9ba98585642755e004965527cbe7d825e59ce0",
-      "reader_lines": 134,
+      "source_sha256": "35d70a2b20b2e9ed9e9044c467b0960d3beace6a3f833a3258d2c39d5c35afd0",
+      "source_lines": 136,
+      "reader_sha256": "d56c5402df63b8aa5b5980f1c67e134785bd2bac4f86ab2fb62c9da77e47a91d",
+      "reader_lines": 138,
       "summary": "reader checksum note added"
     },
     {
+      "path": "SharpLawExactWorthNodeDecision/Defs.lean",
+      "source_sha256": "9cc9787b3560da576f50d37dcf5969c95f710cb5fc4f3dfc49a0e0d060dc364e",
+      "source_lines": 134,
+      "reader_sha256": "9cc9787b3560da576f50d37dcf5969c95f710cb5fc4f3dfc49a0e0d060dc364e",
+      "reader_lines": 134,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "49aecea6676fea238ee87b915b0bf4a0243688e78363b90eb075efa8e16bdd92",
+      "dossier_code_sha256": "060f99373f22be8fe60d10eae9ff0935c4371d54ddf9dbf316a16ad27d8cce90",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "mod_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SharpLawExactWorthNodeDecision/Optimum.lean",
+      "source_sha256": "69b69f2045ba1e0a2bf6f2643c5c8b5e6e5f6501d119be509cc452e7add90862",
+      "source_lines": 129,
+      "reader_sha256": "69b69f2045ba1e0a2bf6f2643c5c8b5e6e5f6501d119be509cc452e7add90862",
+      "reader_lines": 129,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6622b4d733ecc72a30340ef22cb5ee84ab1323e9a1ec15b092d54d77f9a8af15",
+      "dossier_code_sha256": "981690bb1756dfd60c28ecd8524441400985b4461c2fb792928308ef13c1c7b3",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "SharpLawExactWorthNodeDecision/fidelity-packet-record.json",
-      "source_sha256": "ffd143ce8cc84c57ff221b4f6c27f0428fbabe1d6f9aba51c7b21b2f36dfb543",
+      "source_sha256": "af3468a63ae5d00caac0b120311c20a5f56628fc923b1c9d96fe79794c43733c",
       "source_lines": 193,
-      "reader_sha256": "d1cb317fb5598c265d65099c119c43dcd5e4821861b205460351cbaaf5025269",
+      "reader_sha256": "ed16426db2907d951f41867b99976d9ac7761f39a22c3cddda7511bc228f8c8f",
       "reader_lines": 188,
       "summary": "standalone reader metadata export"
     },
@@ -30,48 +229,32 @@
       "path": "SharpLawExactWorthNodeDecision/fidelity.json",
       "source_sha256": "93283936dd4c98214b3ea116148340194fb8187c2c506fbadafb76f89cf09c78",
       "source_lines": 524,
-      "reader_sha256": "afba205f62e2dcfb83570e4895fae04e542c7d8f674684b3392ece68424909c5",
-      "reader_lines": 506,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "c47ea61d19a5d63e5bfd52b144c14908fdd38ead7e89ff4a263dba525e69fce7",
+      "reader_lines": 507,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "SharpLawExactWorthNodeDecision/receipt.json",
-      "source_sha256": "fdee9bab39b53a238e9b7911d6f111797c601079fc78e2caf2e72fa156d2d7b3",
-      "source_lines": 3854,
-      "reader_sha256": "a668e43ca082a623cef151e3c01010f3167e3964458767241aaeaf352c6a39ec",
+      "source_sha256": "ac4b330800608ebacbf34ebbbf08d2961c272968ed7d8ed019e5bea228340fe1",
+      "source_lines": 3868,
+      "reader_sha256": "f36479c6a57be900bf1e64ee30537ae5c19317ed94d65b72147f8603eeee80d9",
       "reader_lines": 3444,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "9414bb476deb56b93556a5033a19c8cba6efcada882fdf17c8fcc98c67479dbb",
+      "source_sha256": "93c908e84323634fed90808fb66669e8f395d0bddd7926951749cfa6a32a45a4",
       "source_lines": 255,
-      "reader_sha256": "7ddf88110e0495b52298eef3b8d39f1ebe27d8fa4acd464ad3431b09b506e431",
+      "reader_sha256": "999b8d31d4b7ea181fb229a0fc4d4c748545ed8badda464cb7d75c19916e2db2",
       "reader_lines": 254,
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "sources/lean-proof.md",
-      "source_sha256": "d4726c5aeeb41b9eca1bef7946ad5bc3ee843d9f840d77458cfb4aa4c8be5744",
-      "source_lines": 132,
-      "reader_sha256": "46851d42ba2fbab98fb68fe457a048540d56d5c5ee6ee07f5a9dc5237bf44618",
-      "reader_lines": 134,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "sources/litsearch.md",
-      "source_sha256": "ce2c443ab188bbcff3eafe34a50986cdfda3c159df5a2cc099667d4c8b5478d2",
-      "source_lines": 65,
-      "reader_sha256": "4fa10cae689a51e131ae9f92ec707d00dcdbe0b6d6196bb46cea9976d9613f0d",
-      "reader_lines": 67,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "sources/proof.md",
-      "source_sha256": "e365fae902c0c426df00a6f61bbcbea027ec500ebeb51f537571593372c75d39",
-      "source_lines": 331,
-      "reader_sha256": "5e2c8a66613bf882e8e4c84f2626d923c6ae6b31cb45b0ce9be7a59452dfe726",
-      "reader_lines": 333,
+      "source_sha256": "bd9755265de1561af0025427bfc136117e9cabf3d473012f541ffe2a9aacefc1",
+      "source_lines": 60,
+      "reader_sha256": "bec8aad3e4a33874dfad15b82953c31d2ffd21a8ce87a7e334b908cc4f98bbbc",
+      "reader_lines": 62,
       "summary": "standalone reader metadata export"
     }
   ]

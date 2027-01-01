@@ -30,7 +30,7 @@ Theorem numbers in this list refer to the informal statement in `sources/target.
 9. `arbitrary_weights_bound` (Corollary 4). For every δ > 0 there is S_1 such that for all S ≥ S_1, all n and all weights w_1 ≥ … ≥ w_n > 0, OPT(w, S) ≤ (1 + c* + δ) LIN(w, ⌈S^(2/3)⌉) for f = ∑ w_i ξ_i with fair signs ξ_i.
 10. `arbitrary_weights_constant` (Corollary 4, the constant). The statement of Corollary 4 is false if 1 + c* is replaced by a constant C < c*.
 11. `path_ends_at_sink` (Setting, paths). In every decision graph every input ends at a sink.
-12. `optimum_attained` (Setting, the maximum). For every function f of the n bits, every real p and every S, the supremum in the definition of OPT(S) is attained by a decision graph with at most S internal nodes.
+12. `optimum_attained` (Setting, the maximum). For every function f of the n bits, every real p and every S, some decision graph with at most S internal nodes attains the largest value of the finite sum `explainedVar p G f` over all such graphs, and `optEV p f S` is this value. For 0 < p < 1 the sum is the explained variance EV(G), and the value is OPT(S). For p < 0 or p > 1 the weights of the inputs can be negative, and the sum need not be a variance.
 
 ## Files
 
@@ -48,8 +48,8 @@ Theorem numbers in this list refer to the informal statement in `sources/target.
 - `BARRIERS.md`: the status of each compared theorem.
 - `sources/`: the informal statement and proof, the two search logs, and the places where the Lean proof
   takes another route.
-- `paper/`: the programs of the paper. `paper/README.md` names their edition, and the section on computations below
-  says what they check.
+- The folder `paper`: the programs of the paper. The README there names their edition, and the section on computations
+  below says what they check.
 
 Build with `lake exe cache get` and `lake build`.
 
@@ -60,8 +60,8 @@ No proof in this package, written or in Lean, rests on a computation. Two differ
 - Section 9 of `sources/proof.md` and `sources/lean-proof.md` describe an earlier test script, written together with the
   informal proof. This package does not include it. What Section 9 of `sources/proof.md` says about exact and
   floating-point arithmetic is about that script only.
-- `paper/compute.py` is another program, written for the paper. It compares the constants in exact rational
-  arithmetic. It tests the two identities behind the energy at 200 rational points. On 60 random graphs it tests, also in exact
+- The checking program in the folder `paper` is another one, written for the paper. It compares the constants in exact
+  rational arithmetic. It tests the two identities behind the energy at 200 rational points. On 60 random graphs it tests, also in exact
   rationals, the two sum formulas (1) of the paper, the inequality of Lemma 1 in `sources/proof.md` and the bound of the
   explained variance by s² times the number of nodes reached. In floating point it tests the gain of a step and the
   final value of the energy on 200 random laws. It carries out two rounds of the construction, for p = 1/2 and
@@ -90,10 +90,14 @@ not find the theorems of this package.
   moves transport mass maximum overhang". It reported 24 works and returned 10. One of the 10 is related, the paper of
   Florescu, Peres and Rácz listed below.
 
-The rows of `sources/litsearch.md` stand as they were written. Five points in it need a correction.
+The rows of `sources/litsearch.md` stand as they were written. Six points in it need a correction.
 
-- Restatement B leaves out two conditions. The two-sided law is for each fixed p, and the limit for Sp → 0 needs
-  n ≥ S ≥ 1.
+- Restatement A, item 1 ends with "For fair signs (p = 1/2, unit weights), OPT(S)/S^(2/3) → c* = (256/243)^(1/3)". This
+  sentence leaves out a condition. The limit is for S → ∞ with n(S) ≥ S. For a fixed n the explained variance is at most n,
+  so the ratio tends to 0.
+- Restatement B leaves out three conditions. The two-sided law is for each fixed p. The uniform limit law is for graphs
+  with S_k p_k(1 - p_k) → ∞ whose explained variance, divided by g_k (S_k/s_k)^(2/3), tends to κ. The limit for Sp → 0
+  needs n ≥ S ≥ 1.
 - Candidate C2 gives the level-one bound of Lee, Pyne and Vadhan as Theorem 6. The form with the factor Pr[B = 0] is
   their Lemma 18. Theorem 6 is the bound for every level.
 - Candidate C4 says that the lower bound of Brody and Verbin was "retracted in favor of Steinberger CCC 2013". Their notice

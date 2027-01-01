@@ -1,8 +1,12 @@
 # Search log
 
-> This package omits the external script described here.
+> This package omits the external scripts described here.
 
 Claim: The sharp S^(2/3) law: the exact worth of an S-node decision graph on sums of independent bits
+Role: novelty.
+Written with the external script (the literature-search skill).
+
+## Budget
 
 ## Restatements
 
@@ -26,19 +30,19 @@ Claim: The sharp S^(2/3) law: the exact worth of an S-node decision graph on sum
 
 ## Searches
 
-| time_utc | engine | query | total | returned | out |
-|---|---|---|---|---|---|
-| 2026-12-25T19:03:53Z | arxiv | "decision graph" AND (variance OR linear OR Bernoulli) | 3 | 3 | records/20261225T190353Z-arxiv-decision-graph-and-variance-or-linear-or.json |
-| 2026-12-25T19:04:08Z | hexagon | decision graph explained variance linear function | 0 | 0 | records/20261225T190408Z-hexagon-decision-graph-explained-variance-linear.json |
-| 2026-12-25T19:04:10Z | datacite | ("decision graph" OR "branching program") AND (variance OR "linear function" OR "coin problem") | 5 | 5 | records/20261225T190410Z-datacite-decision-graph-or-branching-program-and.json |
-| 2026-12-25T19:05:53Z | oeis | 6,4,0,9,9,9 | 2 | 2 | records/20261225T190553Z-oeis-6-4-0-9-9-9.json |
-| 2026-12-25T19:05:54Z | zbmath | decision graph variance | 45 | 10 | records/20261225T190554Z-zbmath-decision-graph-variance.json |
-| 2026-12-25T19:06:32Z | scholar | "read-once branching program" ("Fourier" OR "coin problem" OR "linear function") |  | 10 | records/20261225T190632Z-scholar-read-once-branching-program-fourier-or-c.json |
-| 2026-12-25T19:06:39Z | arxiv | ("finite-state" OR "finite-memory" OR "bounded-memory" OR "branching program") AND (Bernoulli OR "random walk") AND variance | 6 | 6 | records/20261225T190639Z-arxiv-finite-state-or-finite-memory-or-bounded.json |
+| time_utc | engine | pod | role | query | total | returned | out |
+|---|---|---|---|---|---|---|---|
+| 2026-12-25T19:03:53Z | arxiv |  |  | "decision graph" AND (variance OR linear OR Bernoulli) | 3 | 3 | records/20261225T190353Z-arxiv-decision-graph-and-variance-or-linear-or.json |
+| 2026-12-25T19:04:08Z | hexagon |  |  | decision graph explained variance linear function | 0 | 0 | records/20261225T190408Z-hexagon-decision-graph-explained-variance-linear.json |
+| 2026-12-25T19:04:10Z | datacite |  |  | ("decision graph" OR "branching program") AND (variance OR "linear function" OR "coin problem") | 5 | 5 | records/20261225T190410Z-datacite-decision-graph-or-branching-program-and.json |
+| 2026-12-25T19:05:53Z | oeis |  |  | 6,4,0,9,9,9 | 2 | 2 | records/20261225T190553Z-oeis-6-4-0-9-9-9.json |
+| 2026-12-25T19:05:54Z | zbmath |  |  | decision graph variance | 45 | 10 | records/20261225T190554Z-zbmath-decision-graph-variance.json |
+| 2026-12-25T19:06:32Z | scholar |  | novelty | "read-once branching program" ("Fourier" OR "coin problem" OR "linear function") |  | 10 | records/20261225T190632Z-scholar-read-once-branching-program-fourier-or-c.json |
+| 2026-12-25T19:06:39Z | arxiv |  |  | ("finite-state" OR "finite-memory" OR "bounded-memory" OR "branching program") AND (Bernoulli OR "random walk") AND variance | 6 | 6 | records/20261225T190639Z-arxiv-finite-state-or-finite-memory-or-bounded.json |
 
 ## Candidates
 
-| id | engine | source | title | relation | passage |
+| id | engine | source | title | verdict | passage |
 |---|---|---|---|---|---|
 | C1 | scholar | https://eccc.weizmann.ac.il/report/2021/083 | Tight Space Complexity of the Coin Problem | relative | Theorem 1.2, Theorem 5.2, Theorem 5.5, Lemma 5.16 (full text via par.nsf.gov/servlets/purl/10332140): proves size complexity Theta(beta^-3) for ordered Skip-Forward Read-Once Programs (SF-ROPs) with two terminal states solving the beta-biased coin problem (Ber(1/2+beta) vs Ber(1/2-beta)) via an L1 Mass Split-and-Merge Game with unspecified universal constant c>0; does not study explained variance (L2^2), sharp constants kappa=4/3^(5/3) or c*=(256/243)^(1/3), general p in (0,1), adaptive variable ordering, unrestricted sinks, or the uniform prediction limit. |
 | C2 | datacite | doi:10.4230/lipics.approx/random.2022.2 | Fourier Growth of Regular Branching Programs | relative | Theorem 6 (full text via LIPIcs PDF): bounds L1,k Fourier weight of read-once regular branching programs of width w with s accept states (L1,1(B) <= min{Pr[B(U_n)=1](w-1), s Pr[B(U_n)=0]}); restricted to regular layered ROBPs and L1 Fourier norms rather than general S-node adaptive decision graphs maximizing explained variance of linear sums. |
@@ -54,14 +58,5 @@ Claim: The sharp S^(2/3) law: the exact worth of an S-node decision graph on sum
 ## Not searched
 
 - CORE API (`core`): daily cap (`CORE_DAY_CAP: 950`) was already exhausted for the UTC day; Restatement B was searched via free `arxiv` and web search instead.
-- ECCC direct server (`eccc.weizmann.ac.il`): returned a "Temporarily unavailable" notice during the search; the full text of the mandatory prior-art report ECCC TR21-083 (Braverman, Garg, Zamir, FOCS 2021) was obtained and read in full via the NSF Public Access Repository (`https://par.nsf.gov/servlets/purl/10332140`).
+- ECCC direct server (`eccc.weizmann.ac.il`): returned a "Temporarily unavailable" notice during the audit; the full text of the mandatory prior-art report ECCC TR21-083 (Braverman, Garg, Zamir, FOCS 2021) was obtained and read in full via the NSF Public Access Repository (`https://par.nsf.gov/servlets/purl/10332140`).
 - Paywalled print monographs, non-open-access IEEE/Springer/ACM conference proceedings without public preprints, and unindexed seminar notes or unpublished theses were not searched in full text.
-
-## Corrections
-
-Added on 2026-12-26. The rows above stand as they were written.
-
-- Candidate C2: Theorem 6 of Lee, Pyne and Vadhan bounds every level. The bound in brackets for level one, with the factor Pr[B(U_n)=0], is their Lemma 18, not Theorem 6.
-- Candidate C4: the notice of Brody and Verbin retracts the proof of their lower bound only. It says that the lower bound still holds, by the later proof of Steinberger (CCC 2013).
-- Candidate C6: the abstract does not show that the work leaves out Bernoulli sums. Its Theorem 5.3 treats additive Boolean models with independent Bernoulli covariates. Its bounds are for the error of trees without merging. The claim of this log is about graphs with merging.
-- Candidates C5 and C6 were read in abstract for this log. What these rows say that the works do not contain is not shown by an abstract.

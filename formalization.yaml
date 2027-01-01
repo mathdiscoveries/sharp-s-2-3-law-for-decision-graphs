@@ -251,4 +251,4 @@ alignment:
     - name: "path_ends_at_sink"
       informal: "In every decision graph every input ends at a sink."
     - name: "optimum_attained"
-      informal: "For every function f of the n bits, every real p and every S, the supremum in the definition of OPT(S) is attained by a decision graph with at most S internal nodes."
+      informal: "For every function f of the n bits, every real p and every S, some decision graph with at most S internal nodes attains the largest value of the finite sum explainedVar p G f over all such graphs, and optEV p f S is this value. For 0 < p < 1 the sum is the explained variance EV(G), and the value is OPT(S). For p < 0 or p > 1 the weights of the inputs can be negative, and the sum need not be a variance."

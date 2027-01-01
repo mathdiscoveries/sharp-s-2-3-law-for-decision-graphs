@@ -1,7 +1,5 @@
 # Where the Lean proof differs from the written proof
 
-> This package omits the external script described here.
-
 The Lean library proves every claim of `target.md`. Notation is that of `target.md` and `proof.md`. The Lean files are in `SharpLawExactWorthNodeDecision/`. The game of Section 1, Theorem 3 and Corollary 4 follow the written proof, up to the changes named in the table. The main steps of the upper bound, of Theorem 2 and of the lower bound take other routes, which are described first. The table at the end goes through the steps of `proof.md` in order.
 
 ## Routes that differ
@@ -131,4 +129,4 @@ The written proof builds the graph from the root and moves masses along layers o
 
 ### Section 9
 
-The external script, which this package does not include, is a numerical test. No step of the proof rests on it, and it has no counterpart in Lean.
+Section 9 of `proof.md` describes an earlier test script, written together with the informal proof and not included in this package. No step of the proof rests on it, and it has no counterpart in Lean. The program of the paper, in the folder `paper` of this package, is another one. The section "Computations" of `README.md` says what it checks.
