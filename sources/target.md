@@ -38,11 +38,11 @@ Let (n_k, p_k, w_k, S_k, G_k) be any sequence in which G_k is a decision graph w
 
 ## Theorem 3 (the other end of the range)
 
-For p <= 1/2, n >= S >= 1,
+For p <= 1/2 and all integers n >= S >= 1,
 
     g * (1 - (1-p)^S)/p  <=  OPT_{n,p,w}(S)  <=  g * S.
 
-Hence OPT_{n,p,w}(S)/(gS) -> 1 whenever S p -> 0.
+Hence, for p <= 1/2 and integers n >= S >= 1, OPT_{n,p,w}(S)/(gS) -> 1 whenever S p -> 0.
 
 ## Corollary 4 (fair signs, arbitrary weights)
 
