@@ -30,7 +30,7 @@ For the second identity: Cov(L, X_i - p) = E[L (X_i - p)]. On the event that i i
 
     t(x) = P ( E|Y - x| - |y - x| ),   Y = y + qD w.p. p,  Y = y - pD w.p. q.                 (1.3)
 
-If D = 0, the step moves nothing and t = 0 everywhere, so let D != 0. By replacing (p, D) by (q, -D) if necessary we may write the step with D > 0 and up-probability pi in {p, q}, pi' = 1 - pi. Then t >= 0 vanishes outside [y - pi D, y + pi' D], is linear with slope 2P pi' on [y - pi D, y] and with slope -2P pi on [y, y + pi' D], so
+If D = 0, the step moves nothing and t = 0 everywhere, so let D != 0. If D = 0, the step moves nothing and t = 0 everywhere, so (1.4) below holds with both sides 0. To derive (1.4) we may therefore let D != 0. By replacing (p, D) by (q, -D) if necessary we may write the step with D > 0 and up-probability pi in {p, q}, pi' = 1 - pi. Then t >= 0 vanishes outside [y - pi D, y + pi' D], is linear with slope 2P pi' on [y - pi D, y] and with slope -2P pi on [y, y + pi' D], so
 
     t(y) = 2 P s^2 D,    integral t dx = P s^2 D^2.                                            (1.4)
 
@@ -119,7 +119,7 @@ We use: *if theta > 0, h >= 0 is concave on [-1,1], |c| <= 1 - theta, |p - c| <=
 
     (1 - gamma/theta) h(c) <= h(p) <= (1 + gamma/theta) h(c).                                   (4.1)
 
-Indeed for p > c, concavity on [-1, p] and on [c, 1] gives h(p) <= h(c)(1+p)/(1+c) and h(p) >= h(c)(1-p)/(1-c); the case p < c is symmetric.
+Indeed 1 + c and 1 - c are at least theta, hence positive. For p > c, concavity on [-1, p] and on [c, 1] gives h(p) <= h(c)(1+p)/(1+c) and h(p) >= h(c)(1-p)/(1-c); the case p < c is symmetric.
 
 For a step (y, P, D) with D > 0, up-probability pi, from mu_0, define
 
@@ -131,7 +131,7 @@ For tau in [0,1], mu_tau((-inf,y)) = mu_0((-inf,y)) + tau P pi' and mu_tau((-inf
 
 and moreover p_tau(x) <= c for x < y and p_tau(x) >= c for x >= y.
 
-**Lemma 5.** Let 0 < delta <= 1/2, 0 < theta < 1/2, 0 < eps < 1. There are gamma in (0, theta/2] and eta in (0, gamma/4], depending only on delta, theta, eps, such that every step with
+**Lemma 5.** Let 0 < delta <= 1/2, 0 < theta < 1/2, 0 < eps < 1. There are gamma in (0, theta/2] and eta in (0, min(gamma/4, eps gamma/2)], depending only on delta, theta, eps, such that every step with
 
     P <= eta,  D <= eta,  |c| <= 1 - theta,  H_0(c) >= eps
 
@@ -179,7 +179,7 @@ In particular sum_v P^2 s^2 |D| <= (1/2) integral H_final <= 1. Nodes with D_v =
 
 * *Large:* P > eta or |D| > eta. Their contribution to Lambda is at most (1/eta)( sum P^2 s^2|D| + sum P s^2 D^2 ) <= 2/eta.
 * *Edge:* not large, |c| > 1 - theta. Then I_tau lies in E = {|p| > 1 - 2theta}, since 2 eta <= theta. By (5.3) and (5.2), sum_edge 2P^2 s^2|D| <= integral_E H_final <= 2 integral_0^{2theta} sqrt(2z) dz = (16/3) theta^{3/2}.
-* *Low:* neither large nor edge, H_0(c) < eps. For p in I_tau, |p - c| <= 2 eta <= gamma, so H_0(p) <= 2 eps by (4.1). Take E = {p : H_0(p) <= 2 eps} in (5.3). For a fixed p, the increments of H(p) in those steps that start with H(p) <= 2 eps add up to at most 2 eps plus the largest single increment, and that is at most t(y) <= eta^2/2 <= eps (as eta <= eps gamma/2). So sum_low 2P^2 s^2|D| <= 2 * 3 eps.
+* *Low:* neither large nor edge, H_0(c) < eps. For p in I_tau, |p - c| <= 2 eta <= gamma, so H_0(p) <= 2 eps by (4.1). Take E = {p : H_0(p) <= 2 eps} in (5.3). For a fixed p, the increments of H(p) in those steps that start with H(p) <= 2 eps add up to at most 2 eps plus the largest single increment, and that is at most t(y) <= eta^2/2 <= eps: Lemma 5 provides eta <= eps gamma/2, and gamma < 1, so eta <= eps < 1 and eta^2/2 <= eps. So sum_low 2P^2 s^2|D| <= 2 * 3 eps.
 * *Good:* all others. Lemma 5 applies.
 
 *Edge and low.* By Hoelder with P s^2|D| = (s^2)^{1/3} (P^2 s^2|D|)^{1/3} (P s^2 D^2)^{1/3}, and sum P s^2 D^2 = 1, their contribution to Lambda is at most (S s^2)^{1/3} ( 3 eps + (8/3) theta^{3/2} )^{1/3}.
