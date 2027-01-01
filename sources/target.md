@@ -34,7 +34,7 @@ Consequently, for each fixed p, with n >= S, OPT_{n,p,w}(S) / (g (S/s)^{2/3}) te
 
 ## Theorem 2 (near-optimal graphs make uniformly distributed predictions)
 
-Let (n_k, p_k, w_k, S_k, G_k) be any sequence in which G_k is a decision graph with at most S_k internal nodes for the parameters (n_k, p_k, w_k), S_k p_k(1-p_k) -> infinity, and EV(G_k) / (g_k (S_k/s_k)^{2/3}) -> kappa. Then the standardized prediction E[f | sink] / sqrt(EV(G_k)) converges in law to the uniform distribution on [-sqrt 3, sqrt 3].
+Let (n_k, p_k, w_k, S_k, G_k) be any sequence in which G_k is a decision graph with at most S_k internal nodes for the parameters (n_k, p_k, w_k), S_k p_k(1-p_k) -> infinity, and EV(G_k) / (g_k (S_k/s_k)^{2/3}) -> kappa. Then the standardized prediction E[f | sink] / sqrt(EV(G_k)) converges in law to the uniform distribution on [-sqrt 3, sqrt 3]. Here the standardized prediction is considered only for those k with EV(G_k) > 0; since kappa > 0, the last hypothesis makes this true for all sufficiently large k, and the finitely many other k play no role in the limit.
 
 ## Theorem 3 (the other end of the range)
 
