@@ -48,8 +48,26 @@ Theorem numbers in this list refer to the informal statement in `sources/target.
 - `BARRIERS.md`: the status of each compared theorem.
 - `sources/`: the informal statement and proof, the two search logs, and the places where the Lean proof
   takes another route.
+- `paper/`: the programs of the paper. `paper/README.md` names their edition, and the section on computations below
+  says what they check.
 
 Build with `lake exe cache get` and `lake build`.
+
+## Computations
+
+No proof in this package, written or in Lean, rests on a computation. Two different programs are mentioned.
+
+- Section 9 of `sources/proof.md` and `sources/lean-proof.md` describe an earlier test script, written together with the
+  informal proof. This package does not include it. What Section 9 of `sources/proof.md` says about exact and
+  floating-point arithmetic is about that script only.
+- `paper/compute.py` is another program, written for the paper. It compares the constants in exact rational
+  arithmetic. It tests the two identities behind the energy at 200 rational points. On 60 random graphs it tests, also in exact
+  rationals, the two sum formulas (1) of the paper, the inequality of Lemma 1 in `sources/proof.md` and the bound of the
+  explained variance by s² times the number of nodes reached. In floating point it tests the gain of a step and the
+  final value of the energy on 200 random laws. It carries out two rounds of the construction, for p = 1/2 and
+  p = 3/10, on exact grids with heights in floating point. It builds four explicit graphs for fair signs in floating point
+  and computes an exact rational lower bound for the explained variance of the largest. It has no test of the
+  embedding in Lemma 8 of `sources/proof.md`.
 
 ## Prior work
 
@@ -57,8 +75,11 @@ The searches of December 25, 2026 are listed in `sources/litsearch.md`, and thos
 `sources/litsearch-later.md`, which also names the services whose requests were stopped by our own daily limits, refused or not answered. The searches logged there did
 not find the theorems of this package.
 
-`sources/litsearch-later.md` stands as it was written. Four points in it need a correction.
+`sources/litsearch-later.md` stands as it was written. Five points in it need a correction.
 
+- The claim at its head leaves out conditions. The law with the constant 4/3^(5/3) holds for each fixed 0 < p < 1 as S
+  tends to infinity, with n ≥ S. The uniform law is a limit in law. It is the limit of the standardized predictions along
+  sequences with S_k p_k(1 - p_k) tending to infinity whose explained variance is asymptotically optimal.
 - Candidate C9 (Tan, Agarwal and Yu, arXiv:2110.09626) is marked `core`. The CORE searches did not return it. It comes
   from the web search of December 25, candidate C6 in `sources/litsearch.md`.
 - Candidate C10 (Zhu and Shoaran, arXiv:2110.00392) is marked `core`. The CORE searches did not return it. It comes from
